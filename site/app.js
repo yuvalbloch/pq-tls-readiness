@@ -1,0 +1,295 @@
+"use strict";
+// Is your base image post-quantum? Static front end. Reads data/results.json (written by harness/run.py).
+// Statuses are shown exactly as stored; this file only arranges them for display.
+// The page markup is built here so the same file serves this repository's page and the page on yuvalbloch.com,
+// which sets window.PQTLS = {base: "https://…/", back: [[href, label], …]} and loads only this script.
+
+const CFG = window.PQTLS || {};
+const BASE = CFG.base || "";
+const REPO = "https://github.com/yuvalbloch/pq-tls-readiness";
+let D, ROWS = [];
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// status -> [symbol text, css class, plain-language meaning]
+const SYM = {
+  pq: ["✓ PQ", "pass", "Post-quantum key exchange with default settings"],
+  classical: ["✗ classical", "fail", "Connects, but with classical key exchange: not quantum-safe, and nothing warns you"],
+  yes: ["✓ works", "pass", "Negotiated exactly the requested post-quantum group"],
+  fallback: ["⚠ fallback", "fb", "Asked for a post-quantum group, silently connected with a classical one"],
+  no: ["– refused", "na", "The requested group is not supported: the connection fails with an error (you find out)"],
+  error: ["! error", "fail", "Could not connect with default settings"],
+  infra_error: ["?", "infra", "Our test setup had a problem; it will be retried"],
+  none: ["·", "none", "Not tested"],
+};
+const VARIANTS = ["default", "hybrid1024", "mlkem1024"];
+const VLABEL = { default: "Default settings", hybrid1024: "P-384 + ML-KEM-1024 hybrid", mlkem1024: "Pure ML-KEM-1024 (CNSA 2.0)" };
+const SETTING_HOW = {
+  python: v => `OpenSSL config file (OPENSSL_CONF) with <code>Groups = ${esc(v)}</code>`,
+  curl: v => `<code>curl --curves ${esc(v)}</code>`,
+  node: v => `<code>tls.connect({ecdhCurve: "${esc(v)}"})</code>`,
+  java: v => `<code>-Djdk.tls.namedGroups=${esc(v)}</code>`,
+  go: v => `<code>tls.Config.CurvePreferences</code> = CurveID(s) ${esc(v)}`,
+  nginx: v => `reference client offers only CurveID(s) ${esc(v)}`, haproxy: v => `reference client offers only CurveID(s) ${esc(v)}`,
+  caddy: v => `reference client offers only CurveID(s) ${esc(v)}`,
+};
+
+function renderShell() {
+  const back = CFG.back ? `<div class="backbar"><div class="wrap">${CFG.back.map(([h, l]) => `<a href="${h}">${l}</a>`).join("<span>·</span>")}</div></div>` : "";
+  $("#app").innerHTML = back + `<header class="top">
+  <div class="wrap">
+    <h1>Is your base image post-quantum?</h1>
+    <p class="lede">For popular official Docker images: does TLS use <b>post-quantum key exchange (ML-KEM)</b> out of the box,
+      can it do the <b>CNSA 2.0</b> groups, and which ones <b>silently fall back</b> to classical crypto, where the connection works and nothing warns you.
+      Every cell is a real TLS handshake, re-run every night — click it to see the log.
+      <span class="made">A side project, built with AI as an experiment. <a href="#about" data-goto="made">How this was made</a> <span id="updated"></span></span></p>
+    <div id="stats" class="stats"></div>
+    <nav class="tabs" role="tablist">
+      <button data-tab="clients" class="active">Client images</button>
+      <button data-tab="servers">Server images</button>
+      <button data-tab="traps">Traps</button>
+      <button data-tab="check">Check your Dockerfile</button>
+      <button data-tab="about">How we test</button>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section id="tab-clients" class="tab active">
+    <div id="news" class="news" hidden></div>
+    <p class="note">Each image makes an HTTPS request with its own runtime and TLS library to our reference server, which supports every post-quantum group.
+      <b>Default settings</b> is what you get with no TLS configuration at all. The other two columns ask for one CNSA 2.0 group using the runtime's own documented setting.</p>
+    <div class="controls">
+      <input id="cq" type="search" placeholder="Filter images, e.g. python or 21-jre" aria-label="Filter images">
+      <label><input type="checkbox" id="conlybad"> Only images that are not post-quantum by default</label>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="tablewrap"><table id="cgrid"></table></div>
+  </section>
+  <section id="tab-servers" class="tab">
+    <p class="note">Each server image runs with a minimal config and <b>its TLS settings left at the defaults</b>. Our reference client (Go) offers post-quantum groups;
+      the cell shows what the server picked. The CNSA columns: the client offers <i>only</i> that group.</p>
+    <div class="tablewrap"><table id="sgrid"></table></div>
+  </section>
+  <section id="tab-traps" class="tab">
+    <p class="note">Common ways post-quantum gets lost without any error. Each one is re-tested every night like the tables;
+      a red card means the trap still happens on the current image.</p>
+    <div id="traps"></div>
+  </section>
+  <section id="tab-check" class="tab check">
+    <p class="note">Paste a Dockerfile, a docker-compose file or a list of images. We look up every <code>FROM</code> and <code>image:</code> line in tonight's results.
+      Nothing is sent anywhere: this runs in your browser.</p>
+    <textarea id="dock" spellcheck="false" placeholder="FROM python:3.12-slim-bookworm&#10;...&#10;image: eclipse-temurin:21-jre"></textarea>
+    <div class="row"><button class="btn primary" id="dockgo">Check</button><button class="btn" id="dockex">Try an example</button></div>
+    <div id="dockout"></div>
+  </section>
+  <section id="tab-about" class="tab prose">
+    <h2>How we test</h2>
+    <p>Every night a GitHub Actions machine pulls each image, starts our reference server on a private Docker network, and runs a
+      tiny HTTPS client <b>inside the image</b>, using the image's own runtime and TLS library: Python's <code>ssl</code>, the JDK's own TLS, Node's bundled OpenSSL,
+      a Go program built with the image's own toolchain, or <code>curl</code> from the distribution's own package repository.
+      The reference server is written in Go (<span id="refv"></span>), supports every standard post-quantum group, prefers them, and reports back which group
+      was negotiated and which groups the client offered. Server images are tested the other way round, with the same program as the client.</p>
+    <p><b>Three tests per image.</b> “Default settings” changes nothing. The two CNSA 2.0 tests ask for one group, <code>SecP384r1MLKEM1024</code> (hybrid) or
+      <code>MLKEM1024</code> (pure), using the runtime's own documented setting: an OpenSSL config file for Python, <code>--curves</code> for curl,
+      <code>ecdhCurve</code> for Node, <code>jdk.tls.namedGroups</code> for Java, <code>CurvePreferences</code> for Go.</p>
+    <p><b>Only the key exchange is measured.</b> Certificates are throwaway ECDSA P-256 test certificates and certificate checking is turned off in the test clients.
+      Post-quantum certificates (ML-DSA) and the rest of the CNSA 2.0 profile (AES-256, TLS 1.3 only) are not tested yet.</p>
+    <h3>What the symbols mean</h3>
+    <div id="legend2" class="legend" style="flex-direction:column;gap:6px"></div>
+    <h3>Rules we follow</h3>
+    <ul>
+      <li>Every status comes from a real handshake log. Nobody (human or AI) sets a status by hand, and logs are never edited.</li>
+      <li>Results are tied to the exact image digest tested. When an image tag moves to a new build, the next night tests it, and a changed result is recorded with its date.</li>
+      <li>A problem in our own test setup is shown as “?” and never replaces an earlier real result.</li>
+    </ul>
+    <h3 id="made">How this was made</h3>
+    <p>This is a side project by Yuval Bloch, built as an experiment in AI-driven development: an AI (Claude) planned and wrote all the code, and I reviewed and
+      approved each step. That is why the project has one rule it never bends: no human or AI decides a result. Every cell comes from a real TLS handshake,
+      and every cell links to its full log and the exact command, so you can reproduce it. The code and the data are on
+      <a href="${REPO}">GitHub</a>. If something looks wrong, please <a href="${REPO}/issues/new">open an issue</a>.</p>
+    <p class="muted" id="gen"></p>
+  </section>
+</main>
+<div id="modal" class="modal" hidden><div class="modal-box" role="dialog" aria-modal="true"><button class="close" aria-label="Close">×</button><div id="modal-body"></div></div></div>`;
+}
+
+renderShell();
+fetch(BASE + "data/results.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }).then(init).catch(e => {
+  $("#stats").innerHTML = "";
+  $("#tab-clients").innerHTML = `<p class="note">No results published yet, or they could not be loaded (${esc(e.message || e)}). The first table is coming soon.</p>`;
+});
+
+function init(data) {
+  D = data;
+  ROWS = D.rows;
+  $("#updated").textContent = "· Last run " + D.generated + ".";
+  $("#refv").textContent = D.reference;
+  $("#gen").innerHTML = `Data generated ${esc(D.generated)} · ${ROWS.length} handshake tests` + (D.run_url ? ` · <a href="${esc(D.run_url)}">run log</a>` : "");
+  legend($("#legend"), ["pq", "classical", "yes", "fallback", "no", "infra_error"]);
+  legend($("#legend2"), Object.keys(SYM).filter(k => k !== "none"));
+  stats();
+  renderGrid("client", $("#cgrid"));
+  renderGrid("server", $("#sgrid"));
+  renderTraps();
+  renderNews();
+  $("#cq").oninput = $("#conlybad").onchange = () => renderGrid("client", $("#cgrid"));
+  $("#dockgo").onclick = checkDocker;
+  $("#dockex").onclick = () => { $("#dock").value = "FROM python:3.12-slim-bookworm AS worker\n\nFROM eclipse-temurin:21-jre\n\nservices:\n  api:\n    image: golang:1.26\n  web:\n    image: nginx:stable"; checkDocker(); };
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => showTab(b.dataset.tab));
+  document.querySelectorAll("[data-goto]").forEach(a => a.onclick = e => { e.preventDefault(); showTab("about"); $("#" + a.dataset.goto).scrollIntoView({ behavior: "smooth" }); });
+  const h = location.hash.slice(1);
+  if (h) showTab(h);
+  window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+  $("#modal").onclick = e => { if (e.target.id === "modal" || e.target.classList.contains("close")) closeModal(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+  document.addEventListener("click", e => { const b = e.target.closest("[data-id]"); if (b) showCell(b.dataset.id); });
+}
+
+function showTab(t) {
+  if (!$("#tab-" + t)) return;
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === t));
+  document.querySelectorAll(".tab").forEach(s => s.classList.toggle("active", s.id === "tab-" + t));
+  history.replaceState(null, "", "#" + t);
+}
+
+function legend(el, keys) {
+  el.innerHTML = keys.map(k => `<span><span class="s wide ${SYM[k][1]}">${SYM[k][0]}</span>${esc(SYM[k][2])}</span>`).join("");
+}
+
+function badge(r) {
+  if (!r) return `<span class="s wide none">${SYM.none[0]}</span>`;
+  const [t, c, title] = SYM[r.status] || SYM.none;
+  const g = r.group && (r.status === "pq" || r.status === "classical" || r.status === "fallback") ? `<br><span class="since">${esc(r.group)}</span>` : "";
+  return `<span class="s wide ${c}" tabindex="0" role="button" data-id="${esc(r.id)}" title="${esc(title)}">${t}</span>${g}`;
+}
+
+function byImage(kind) {
+  const m = new Map();
+  for (const r of ROWS.filter(r => r.kind === kind)) {
+    if (!m.has(r.image)) m.set(r.image, { image: r.image, family: r.family, runtime: r.runtime, v: {} });
+    m.get(r.image).v[r.variant] = r;
+  }
+  return [...m.values()];
+}
+
+function stats() {
+  const imgs = byImage("client").concat(byImage("server"));
+  const def = imgs.map(i => i.v.default).filter(Boolean);
+  const pq = def.filter(r => r.status === "pq").length;
+  const cnsa = imgs.filter(i => i.v.hybrid1024 && i.v.hybrid1024.status === "yes").length;
+  const fb = ROWS.filter(r => r.kind !== "trap" && r.status === "fallback").length;
+  $("#stats").innerHTML = [
+    [imgs.length, "images tested"],
+    [`${pq} / ${def.length}`, "post-quantum by default"],
+    [def.length - pq, "classical by default", def.length - pq ? "bad" : ""],
+    [cnsa, "can do the CNSA hybrid"],
+    [fb, "silent fallbacks found", fb ? "bad" : ""],
+  ].map(([b, s, c]) => `<div class="stat ${c || ""}"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join("");
+}
+
+function renderGrid(kind, el) {
+  let imgs = byImage(kind);
+  if (kind === "client") {
+    const q = ($("#cq").value || "").toLowerCase();
+    if (q) imgs = imgs.filter(i => i.image.toLowerCase().includes(q) || i.family.toLowerCase().includes(q));
+    if ($("#conlybad").checked) imgs = imgs.filter(i => !i.v.default || i.v.default.status !== "pq");
+  }
+  if (!imgs.length) { el.innerHTML = `<tbody><tr><td class="muted">No images match.</td></tr></tbody>`; return; }
+  let fam = null, body = "";
+  for (const i of imgs) {
+    if (i.family !== fam) { fam = i.family; body += `<tr class="fam"><td colspan="5">${esc(fam)}</td></tr>`; }
+    const any = i.v.default || Object.values(i.v)[0];
+    const since = i.v.default && i.v.default.since && i.v.default.since !== i.v.default.first_seen ? `<div class="since">changed ${esc(i.v.default.since)}</div>` : "";
+    body += `<tr><td class="img"><code>${esc(i.image)}</code>${since}</td><td class="ver" title="${esc(any.version)}">${esc(any.version || "")}</td>` +
+      VARIANTS.map(v => `<td class="c first">${badge(i.v[v])}</td>`).join("") + `</tr>`;
+  }
+  el.innerHTML = `<thead><tr><th>Image</th><th>Runtime / TLS library (tested build)</th>${VARIANTS.map(v => `<th class="core">${esc(VLABEL[v])}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+}
+
+function trapHappens(r) { return r.status === "classical" || r.status === "fallback"; }
+
+function renderTraps() {
+  const traps = ROWS.filter(r => r.kind === "trap");
+  $("#traps").innerHTML = traps.map(r => {
+    const on = trapHappens(r);
+    return `<div class="card trap ${on ? "" : "ok"}">
+      <h3>${esc(r.title)}</h3>
+      <p>${esc(r.explain)}</p>
+      <div>Tonight on <code>${esc(r.image)}</code>: ${badge(r)} ${on ? "<b>the trap still happens.</b>" : r.status === "no" ? "it fails with an error, so at least you find out." : "not reproduced on the current image."}
+        <span class="muted">· ${esc(r.version || "")}</span></div>
+      <div class="fix"><b>Fix:</b> ${esc(r.fix)}</div>
+    </div>`;
+  }).join("") || `<p class="muted">No trap tests in this run.</p>`;
+}
+
+function renderNews() {
+  const n = (D.news || []).slice().reverse();
+  if (!n.length) return;
+  const el = $("#news");
+  el.hidden = false;
+  const li = x => `<li>${esc(x.date)}: <code>${esc(x.image)}</code>, ${esc(VLABEL[x.variant] || x.variant)}: ${esc(x.from)} → <b>${esc(x.to)}</b></li>`;
+  el.innerHTML = `<b>What changed</b><ul>${n.slice(0, 5).map(li).join("")}</ul>` +
+    (n.length > 5 ? `<details><summary>${n.length - 5} earlier changes</summary><ul>${n.slice(5).map(li).join("")}</ul></details>` : "");
+}
+
+function showCell(id) {
+  const r = ROWS.find(x => x.id === id);
+  if (!r) return;
+  const how = r.setting ? (SETTING_HOW[r.runtime] || (v => esc(v)))(r.setting) : "none (image defaults)";
+  openModal(`<h2><code>${esc(r.image)}</code> · ${esc(VLABEL[r.variant] || r.title || r.variant)}</h2>
+    <p><span class="s wide ${SYM[r.status][1]}">${SYM[r.status][0]}</span> ${esc(D.statuses[r.status] || "")}${r.stale ? " (tonight's run had a setup problem; this is the last real result)" : ""}</p>
+    <div class="kv">
+      <b>Negotiated group</b><span>${r.group ? `<code>${esc(r.group)}</code>` : "—"}</span>
+      ${r.wanted !== "pq-any" ? `<b>Asked for</b><span><code>${esc(r.wanted)}</code></span>` : ""}
+      <b>Setting used</b><span>${how}</span>
+      ${r.offered ? `<b>Client offered</b><span>${r.offered.map(g => `<code>${esc(g)}</code>`).join(", ")}</span>` : ""}
+      ${r.tls ? `<b>Protocol / cipher</b><span>${esc(r.tls)} · <code>${esc(r.cipher)}</code></span>` : ""}
+      ${r.error ? `<b>Error</b><span><code>${esc(r.error)}</code></span>` : ""}
+      <b>Runtime / TLS lib</b><span>${esc(r.version || "—")}</span>
+      <b>Image digest</b><span><code>${esc(r.digest || "—")}</code></span>
+      <b>Result since</b><span>${esc(r.since || D.generated)}</span>
+    </div>
+    <p><a href="${BASE}logs/${esc(r.log)}" target="_blank" rel="noopener">Full log with the exact command</a></p>`);
+}
+function openModal(h) { $("#modal-body").innerHTML = h; $("#modal").hidden = false; $(".modal .close").focus(); }
+function closeModal() { $("#modal").hidden = true; }
+
+// ---- Check your Dockerfile ----
+function normImage(s) {
+  s = s.trim().replace(/^["']|["']$/g, "").split("@")[0];
+  s = s.replace(/^(docker\.io\/)?(library\/)?/, "");
+  if (!s.includes(":")) s += ":latest";
+  return s;
+}
+function findImages(text) {
+  const out = [];
+  for (const line of text.split(/\r?\n/)) {
+    let m = line.match(/^\s*FROM\s+(?:--platform=\S+\s+)?(\S+)/i) || line.match(/^\s*-?\s*image:\s*(\S+)/i);
+    if (!m) { const t = line.trim(); if (/^[\w./-]+:[\w.-]+$/.test(t)) m = [null, t]; }
+    if (m && !/^\$/.test(m[1]) && m[1].toLowerCase() !== "scratch") out.push(normImage(m[1]));
+  }
+  return [...new Set(out)];
+}
+function advice(i) {
+  // Fixed rules that turn tested results into a suggestion. A suggestion is a label, never a status.
+  const d = i.v.default && i.v.default.status;
+  if (d === "pq") return "Post-quantum already, with no changes.";
+  const fam = byImage("client").concat(byImage("server")).filter(x => x.family === i.family && x.v.default && x.v.default.status === "pq");
+  return fam.length ? `Not post-quantum by default. Tested images in the same family that are: ${fam.slice(0, 4).map(x => `<code>${esc(x.image)}</code>`).join(", ")}.`
+    : "Not post-quantum by default, and no tested image in this family is yet.";
+}
+function checkDocker() {
+  const found = findImages($("#dock").value);
+  const all = byImage("client").concat(byImage("server"));
+  if (!found.length) { $("#dockout").innerHTML = `<p class="muted">No FROM or image: lines found.</p>`; return; }
+  $("#dockout").innerHTML = `<div class="tablewrap"><table><thead><tr><th>Image</th>${VARIANTS.map(v => `<th class="core">${esc(VLABEL[v])}</th>`).join("")}<th>What it means</th></tr></thead><tbody>` +
+    found.map(img => {
+      const i = all.find(x => x.image === img);
+      if (!i) {
+        const repo = img.split(":")[0];
+        const near = all.filter(x => x.image.split(":")[0] === repo).map(x => `<code>${esc(x.image)}</code>`);
+        return `<tr><td><code>${esc(img)}</code></td><td colspan="3" class="muted">Not tested yet.</td><td style="white-space:normal">${near.length ? "Tested tags of this image: " + near.join(", ") : `<a href="${REPO}/issues/new?title=${encodeURIComponent("Please test " + img)}">Ask us to add it</a>`}</td></tr>`;
+      }
+      return `<tr><td><code>${esc(img)}</code></td>${VARIANTS.map(v => `<td class="c">${badge(i.v[v])}</td>`).join("")}<td style="white-space:normal">${advice(i)}</td></tr>`;
+    }).join("") + `</tbody></table></div>`;
+}

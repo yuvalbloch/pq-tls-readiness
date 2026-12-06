@@ -1,0 +1,83 @@
+name: Nightly handshakes
+
+# Pull every image in harness/tests.json, run the handshake tests, record changes on the `results` branch,
+# and deploy the site to GitHub Pages. See docs/methodology.md.
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+    inputs:
+      only:
+        description: "Only images whose name contains this text (empty = all)"
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  actions: write      # keep-alive: re-enable this workflow so GitHub never pauses the schedule
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Load previous results (the results branch)
+        run: |
+          mkdir -p state
+          if git fetch --depth=1 origin results:refs/remotes/origin/results; then
+            git archive refs/remotes/origin/results | tar -x -C state
+          fi
+          ls -la state
+
+      - name: Run the handshake tests
+        run: |
+          python3 harness/run.py --out build --state state --work /tmp/pqwork \
+            ${{ inputs.only && format('--only "{0}"', inputs.only) || '' }} \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+
+      - name: Build the site
+        run: |
+          mkdir -p _site
+          cp site/* _site/
+          cp -r build/data build/logs _site/
+
+      - name: Save results to the results branch (one commit, replaced every night; the history is inside history.json)
+        if: ${{ !inputs.only }}
+        run: |
+          mkdir -p /tmp/res && cd /tmp/res && git init -q -b results
+          cp "$GITHUB_WORKSPACE"/state/history.json "$GITHUB_WORKSPACE"/state/news.json .
+          cp "$GITHUB_WORKSPACE"/build/data/results.json .
+          git add -A
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            commit -q -m "Results $(date -u +%F)"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:results
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+      # GitHub sometimes can't see the just-uploaded site for a few seconds, so a failed deploy is retried once.
+      - id: deploy
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - name: Wait before retrying the site deploy
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 60
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+
+      - name: Keep the nightly schedule alive (GitHub pauses schedules after 60 days without activity)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/nightly.yml/enable"

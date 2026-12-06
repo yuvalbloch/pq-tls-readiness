@@ -1,0 +1,8 @@
+build/
+state/
+_site/
+__pycache__/
+CLAUDE.md
+private/
+*.exe
+.claude/
