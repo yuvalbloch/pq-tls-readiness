@@ -16,7 +16,14 @@
    | Java | `SSLSocket` (the JDK's own JSSE), one class compiled with `--release 17` | `-Djdk.tls.namedGroups=…` |
    | Node.js | `https.get` (Node's bundled OpenSSL) | the `ecdhCurve` option |
    | Go | a small program built with the image's own toolchain; `go.mod` gets the toolchain's own `go` line | `tls.Config.CurvePreferences` |
+   | Ruby | `OpenSSL::SSL::SSLSocket` (the image's OpenSSL) | `SSLContext#groups=` |
+   | PHP | the curl extension (libcurl with the image's OpenSSL) | `CURLOPT_SSL_EC_CURVES` |
+   | .NET | `HttpClient`, one program built for net8.0 with `RollForward=Major` (uses the image's OpenSSL on Linux) | an OpenSSL config file named by `OPENSSL_CONF` (.NET has no API for groups) |
    | OS images | `curl` from the distribution's own repository (installed if missing) | `curl --curves …` |
+
+   **Images without a shell** (Google's distroless images) run the runtime directly (`python3`, `java`, `node`) with the
+   same client program; an OpenSSL config file for Python is prepared in advance. Every client also reports the image's
+   operating system (`/etc/os-release`), so a short tag such as `python:3.12` shows which OS it points to tonight.
 
 4. **Server images** (nginx, HAProxy, Caddy) are tested the other way round: the image runs with a minimal config that sets
    only the certificate (`harness/servers/`), so its TLS settings stay at the defaults. `pqprobe client` connects with Go's
@@ -40,6 +47,7 @@
 | `yes` | asked for a group and got exactly it |
 | `fallback` | asked for a post-quantum group and **silently** got a different one |
 | `no` | asked for a group and the connection or setup failed with an error |
+| `untested` | the runtime has no setting to request this group (for example a PHP build without `CURLOPT_SSL_EC_CURVES`) |
 | `infra_error` | our setup failed (no result line); never replaces an earlier real result |
 
 ## Traps
@@ -56,6 +64,18 @@ They run every night like the tables. A trap "still happens" when the status is 
 - Behaviour against servers other than the reference server; HelloRetryRequest and split ClientHello edge cases.
 - The reference server prefers post-quantum groups. A server that accepts the client's first key share without
   asking for a post-quantum one may negotiate classical even with a client that is shown as ✓ here.
+
+## Schedule
+
+The run starts at 03:17 UTC. GitHub sometimes starts scheduled runs hours late or skips them, so a backup schedule at
+15:47 UTC runs the tests only if no run has succeeded that day. A failed run is reported on the repository's
+"Farm status" issue. The page warns when the data is more than two days old.
+
+## Published files
+
+Besides the table: one page per image (`images/<image>/`) with tonight's results, the operating system, the runtime and
+TLS library version, the image digest and the history; `feed.xml` (RSS of status changes); `sitemap.xml`; and
+`share.png`, a summary image regenerated every night.
 
 ## History
 

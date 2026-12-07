@@ -8,9 +8,12 @@ A table, re-run every night, of whether popular official Docker images negotiate
 
 **Site:** https://yuvalbloch.github.io/pq-tls-readiness/
 
-Images covered: Python, Eclipse Temurin (Java), Node.js, Go, Debian, Ubuntu, Alpine, Red Hat UBI and curl as clients;
-nginx, HAProxy and Caddy as servers. Plus a "Traps" list: common ways post-quantum gets lost without an error,
-re-tested every night.
+Images covered (about 80): Python, Eclipse Temurin (Java), Node.js, Go, Ruby, PHP and .NET, including the short tags
+people actually write (`python:3.12`, `node:22`, `eclipse-temurin:21`), Google distroless and Chainguard images; Debian,
+Ubuntu, Alpine, Red Hat UBI, Rocky, Alma, Amazon Linux, Fedora and Wolfi with curl; nginx, HAProxy and Caddy as servers.
+Plus a "Traps" list: common ways post-quantum gets lost without an error, re-tested every night.
+
+Every image has its own page with history, e.g. `images/python-3-12-slim/`. Changes are in `feed.xml` (RSS).
 
 ## How it works
 
