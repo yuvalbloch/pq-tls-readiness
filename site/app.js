@@ -19,10 +19,13 @@ const SYM = {
   fallback: ["⚠ fallback", "fb", "Asked for a post-quantum group, silently connected with a classical one"],
   no: ["– refused", "na", "The requested group is not supported: the connection fails with an error (you find out)"],
   error: ["! error", "fail", "Could not connect with default settings"],
+  untested: ["· not tested", "none", "Not tested: this runtime has no setting to request this group"],
   infra_error: ["?", "infra", "Our test setup had a problem; it will be retried"],
   none: ["·", "none", "Not tested"],
 };
 const VARIANTS = ["default", "hybrid1024", "mlkem1024"];
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+const pageOf = img => `${BASE}images/${slug(img)}/`;
 const VLABEL = { default: "Default settings", hybrid1024: "P-384 + ML-KEM-1024 hybrid", mlkem1024: "Pure ML-KEM-1024 (CNSA 2.0)" };
 const SETTING_HOW = {
   python: v => `OpenSSL config file (OPENSSL_CONF) with <code>Groups = ${esc(v)}</code>`,
@@ -42,7 +45,7 @@ function renderShell() {
     <p class="lede">For popular official Docker images: does TLS use <b>post-quantum key exchange (ML-KEM)</b> out of the box,
       can it do the <b>CNSA 2.0</b> groups, and which ones <b>silently fall back</b> to classical crypto, where the connection works and nothing warns you.
       Every cell is a real TLS handshake, re-run every night — click it to see the log.
-      <span class="made">A side project, built with AI as an experiment. <a href="#about" data-goto="made">How this was made</a> <span id="updated"></span></span></p>
+      <span class="made">A side project, built with AI as an experiment. <a href="#about" data-goto="made">How this was made</a> · <a href="${BASE}feed.xml">Changes feed (RSS)</a> <span id="updated"></span></span></p>
     <div id="stats" class="stats"></div>
     <nav class="tabs" role="tablist">
       <button data-tab="clients" class="active">Client images</button>
@@ -122,7 +125,10 @@ fetch(BASE + "data/results.json").then(r => { if (!r.ok) throw new Error("HTTP "
 function init(data) {
   D = data;
   ROWS = D.rows;
-  $("#updated").textContent = "· Last run " + D.generated + ".";
+  const age = (Date.now() - Date.parse(D.generated + "T00:00:00Z")) / 864e5;
+  $("#updated").innerHTML = age > 2.5
+    ? `· <span class="stale">Last run ${esc(D.generated)}: the nightly run is late; results may be out of date.</span>`
+    : "· Last run " + esc(D.generated) + ".";
   $("#refv").textContent = D.reference;
   $("#gen").innerHTML = `Data generated ${esc(D.generated)} · ${ROWS.length} handshake tests` + (D.run_url ? ` · <a href="${esc(D.run_url)}">run log</a>` : "");
   legend($("#legend"), ["pq", "classical", "yes", "fallback", "no", "infra_error"]);
@@ -200,7 +206,10 @@ function renderGrid(kind, el) {
     if (i.family !== fam) { fam = i.family; body += `<tr class="fam"><td colspan="5">${esc(fam)}</td></tr>`; }
     const any = i.v.default || Object.values(i.v)[0];
     const since = i.v.default && i.v.default.since && i.v.default.since !== i.v.default.first_seen ? `<div class="since">changed ${esc(i.v.default.since)}</div>` : "";
-    body += `<tr><td class="img"><code>${esc(i.image)}</code>${since}</td><td class="ver" title="${esc(any.version)}">${esc(any.version || "")}</td>` +
+    const note = any.note ? `<span class="tag">${esc(any.note)}</span>` : "";
+    const os = any.os ? `<div class="since">${esc(any.os)}</div>` : "";
+    body += `<tr><td class="img"><a href="${pageOf(i.image)}"><code>${esc(i.image)}</code></a>${note}${since}</td>` +
+      `<td class="ver" title="${esc(any.version)}">${esc(any.version || "")}${os}</td>` +
       VARIANTS.map(v => `<td class="c first">${badge(i.v[v])}</td>`).join("") + `</tr>`;
   }
   el.innerHTML = `<thead><tr><th>Image</th><th>Runtime / TLS library (tested build)</th>${VARIANTS.map(v => `<th class="core">${esc(VLABEL[v])}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;

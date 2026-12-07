@@ -8,6 +8,7 @@ if [ -n "$GO_MOD_VERSION" ]; then
   go mod edit -go="$GO_MOD_VERSION" && echo "SETTING go.mod go line = $GO_MOD_VERSION"
 fi
 [ -n "$PQ_SETTING" ] && echo "SETTING tls.Config.CurvePreferences = [$PQ_SETTING]"
+[ -f /etc/os-release ] && echo "OS $(. /etc/os-release; echo "$PRETTY_NAME")"
 echo "VERSION $(go version | cut -d' ' -f3) | go.mod $(grep '^go ' go.mod)"
 # A build failure is our test setup's problem, not a TLS result: print no RESULT line, so it counts as infra_error.
 go build -o c . || { echo "build of the test client failed"; exit 0; }

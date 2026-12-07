@@ -8,8 +8,11 @@ if ! command -v curl >/dev/null 2>&1; then
     apk add -q curl
   elif command -v microdnf >/dev/null 2>&1; then
     microdnf install -y curl >/dev/null
+  elif command -v dnf >/dev/null 2>&1; then
+    dnf install -y -q curl >/dev/null
   fi
 fi
+[ -f /etc/os-release ] && echo "OS $(. /etc/os-release; echo "$PRETTY_NAME")"
 command -v curl >/dev/null 2>&1 || { echo "RESULT_ERR could not install curl"; exit 0; }
 echo "VERSION $(curl -V | head -1)"
 if [ -n "$PQ_SETTING" ]; then

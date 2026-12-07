@@ -1,10 +1,15 @@
 name: Nightly handshakes
 
 # Pull every image in harness/tests.json, run the handshake tests, record changes on the `results` branch,
-# and deploy the site to GitHub Pages. See docs/methodology.md.
+# build the site (table, one page per image, feed, share image) and deploy it to GitHub Pages.
+# See docs/methodology.md.
+#
+# Two schedules: GitHub often starts scheduled runs hours late or skips them on busy nights. The second
+# one is a backup: its first job checks whether today's run already succeeded and then does nothing.
 on:
   schedule:
     - cron: "17 3 * * *"
+    - cron: "47 15 * * *"
   workflow_dispatch:
     inputs:
       only:
@@ -15,6 +20,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write       # the "Farm status" issue
   actions: write      # keep-alive: re-enable this workflow so GitHub never pauses the schedule
 
 concurrency:
@@ -22,14 +28,40 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  run:
+  guard:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs:
+      skip: ${{ steps.check.outputs.skip }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          SKIP=false
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            TODAY=$(date -u +%F)
+            N=$(gh run list --workflow nightly.yml --status success --limit 20 --json createdAt,databaseId \
+                -q "[.[] | select(.createdAt | startswith(\"$TODAY\")) | select(.databaseId != ${{ github.run_id }})] | length")
+            [ "$N" -gt 0 ] && SKIP=true
+          fi
+          echo "skip=$SKIP" >> "$GITHUB_OUTPUT"
+          echo "Today's run already done: $SKIP"
+
+  run:
+    needs: guard
+    if: needs.guard.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet pillow
 
       - name: Load previous results (the results branch)
         run: |
@@ -41,15 +73,12 @@ jobs:
 
       - name: Run the handshake tests
         run: |
-          python3 harness/run.py --out build --state state --work /tmp/pqwork \
+          python harness/run.py --out build --state state --work /tmp/pqwork \
             ${{ inputs.only && format('--only "{0}"', inputs.only) || '' }} \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
 
-      - name: Build the site
-        run: |
-          mkdir -p _site
-          cp site/* _site/
-          cp -r build/data build/logs _site/
+      - name: Build the site (table, image pages, feed, sitemap, share image)
+        run: python harness/build_site.py --build build --site site --out _site --url "https://yuvalbloch.github.io/pq-tls-readiness/"
 
       - name: Save results to the results branch (one commit, replaced every night; the history is inside history.json)
         if: ${{ !inputs.only }}
@@ -81,3 +110,18 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/nightly.yml/enable"
+
+  notify-failure:
+    needs: [guard, run]
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Report the failed run on the "Farm status" issue (a comment emails the owner)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          URL="${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+          NUM=$(gh issue list --state open --limit 50 --json number,title -q '.[] | select(.title=="Farm status") | .number' | head -1)
+          [ -z "$NUM" ] && NUM=$(gh issue create --title "Farm status" --body "Created by the nightly run. A comment appears here only when a run fails." | grep -oE '[0-9]+$')
+          gh issue comment "$NUM" --body "@yuvalbloch Today's run had a problem: $URL (the published results stay as they are; Claude can look at the log)."

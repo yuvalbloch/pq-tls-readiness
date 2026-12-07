@@ -1,4 +1,8 @@
 const https = require("https");
+try {
+  const m = require("fs").readFileSync("/etc/os-release", "utf8").match(/^PRETTY_NAME="?([^"\n]*)/m);
+  if (m) console.log("OS", m[1]);
+} catch (e) {}
 console.log("VERSION", "Node", process.version, "| OpenSSL", process.versions.openssl);
 const opts = { rejectUnauthorized: false, timeout: 15000 }; // only the key exchange is measured
 if (process.env.PQ_SETTING) opts.ecdhCurve = process.env.PQ_SETTING;

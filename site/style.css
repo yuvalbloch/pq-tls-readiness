@@ -140,3 +140,6 @@ tr.fam td { background: var(--bg); font-weight: 600; color: var(--muted); font-s
 .kv { display: grid; grid-template-columns: 150px 1fr; gap: 4px 12px; font-size: 14px; margin: 10px 0; }
 .kv b { color: var(--muted); font-weight: 500; }
 .kv code { word-break: break-word; }
+.stale { color: var(--part); font-weight: 600; }
+td.img a { color: var(--fg); text-decoration: none; }
+td.img a:hover code { text-decoration: underline; }

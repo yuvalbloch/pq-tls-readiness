@@ -1,74 +1,547 @@
 {
-  "_comment": "What is tested. Client images connect to our reference server; server images are connected to by our reference client. Traps are single tests that show a common way post-quantum gets lost.",
-  "variants": {
-    "default": {"label": "Default settings", "wanted": "pq-any",
-      "setting": {"python": "", "curl": "", "node": "", "java": "", "go": "", "probe": ""}},
-    "hybrid1024": {"label": "P-384 + ML-KEM-1024 hybrid", "wanted": "SecP384r1MLKEM1024",
-      "setting": {"python": "SecP384r1MLKEM1024", "curl": "SecP384r1MLKEM1024", "node": "SecP384r1MLKEM1024",
-                  "java": "SecP384r1MLKEM1024", "go": "4589", "probe": "4589"}},
-    "mlkem1024": {"label": "Pure ML-KEM-1024 (CNSA 2.0)", "wanted": "MLKEM1024",
-      "setting": {"python": "MLKEM1024", "curl": "MLKEM1024", "node": "MLKEM1024",
-                  "java": "MLKEM1024", "go": "514", "probe": "514"}}
+ "_comment": "What is tested. Client images connect to our reference server; server images are connected to by our reference client. Traps are single tests that show a common way post-quantum gets lost.",
+ "variants": {
+  "default": {
+   "label": "Default settings",
+   "wanted": "pq-any",
+   "setting": {
+    "python": "",
+    "curl": "",
+    "node": "",
+    "java": "",
+    "go": "",
+    "probe": "",
+    "ruby": "",
+    "php": "",
+    "dotnet": ""
+   }
   },
-  "clients": [
-    {"image": "python:3.12-slim-bookworm", "runtime": "python", "family": "Python"},
-    {"image": "python:3.13-slim-bookworm", "runtime": "python", "family": "Python"},
-    {"image": "python:3.13-slim-trixie", "runtime": "python", "family": "Python"},
-    {"image": "python:3.14-slim-trixie", "runtime": "python", "family": "Python"},
-    {"image": "python:3.14-alpine", "runtime": "python", "family": "Python"},
-    {"image": "python:3.15-slim-trixie", "runtime": "python", "family": "Python"},
-    {"image": "eclipse-temurin:17-jre", "runtime": "java", "family": "Java"},
-    {"image": "eclipse-temurin:21-jre", "runtime": "java", "family": "Java"},
-    {"image": "eclipse-temurin:25-jre", "runtime": "java", "family": "Java"},
-    {"image": "eclipse-temurin:25-jre-alpine", "runtime": "java", "family": "Java"},
-    {"image": "eclipse-temurin:27-jre", "runtime": "java", "family": "Java"},
-    {"image": "node:20-slim", "runtime": "node", "family": "Node.js"},
-    {"image": "node:22-slim", "runtime": "node", "family": "Node.js"},
-    {"image": "node:24-slim", "runtime": "node", "family": "Node.js"},
-    {"image": "node:26-slim", "runtime": "node", "family": "Node.js"},
-    {"image": "golang:1.24", "runtime": "go", "family": "Go"},
-    {"image": "golang:1.25", "runtime": "go", "family": "Go"},
-    {"image": "golang:1.26", "runtime": "go", "family": "Go"},
-    {"image": "golang:1.27", "runtime": "go", "family": "Go"},
-    {"image": "debian:bookworm-slim", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "debian:trixie-slim", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "ubuntu:22.04", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "ubuntu:24.04", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "ubuntu:26.04", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "alpine:3.20", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "alpine:3.22", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "alpine:3.23", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "redhat/ubi9-minimal:latest", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "redhat/ubi10-minimal:latest", "runtime": "curl", "family": "OS (curl)"},
-    {"image": "curlimages/curl:latest", "runtime": "curl", "family": "OS (curl)"}
-  ],
-  "servers": [
-    {"image": "nginx:stable", "kind": "nginx", "family": "nginx"},
-    {"image": "nginx:mainline", "kind": "nginx", "family": "nginx"},
-    {"image": "nginx:stable-alpine", "kind": "nginx", "family": "nginx"},
-    {"image": "haproxy:lts", "kind": "haproxy", "family": "HAProxy"},
-    {"image": "caddy:2", "kind": "caddy", "family": "Caddy"}
-  ],
-  "traps": [
-    {"id": "go-old-gomod", "image": "golang:1.26", "runtime": "go", "wanted": "pq-any", "go_mod": "1.23",
-     "title": "Go: an old go line in go.mod turns post-quantum off",
-     "explain": "Go picks its TLS defaults from the go line in your go.mod, not from the toolchain. A project that still says go 1.23 gets pre-1.24 defaults: no ML-KEM, even when built with Go 1.26.",
-     "fix": "Raise the go line in go.mod to 1.24 or newer."},
-    {"id": "go-curve-list", "image": "golang:1.26", "runtime": "go", "wanted": "pq-any", "setting": "29,23",
-     "title": "Go: a \"hardened\" CurvePreferences list drops post-quantum",
-     "explain": "Setting tls.Config.CurvePreferences to {X25519, CurveP256}, a common hardening snippet, replaces Go's defaults, so ML-KEM is never offered. The same list on a Go server refuses post-quantum to every client. Nothing fails; it is just classical.",
-     "fix": "Remove CurvePreferences, or add tls.X25519MLKEM768 to it."},
-    {"id": "jdk21-namedgroups", "image": "eclipse-temurin:21-jre", "runtime": "java", "wanted": "X25519MLKEM768", "setting": "X25519MLKEM768,x25519",
-     "title": "Java 21: asking for ML-KEM silently gives you X25519",
-     "explain": "JDK 21 does not know X25519MLKEM768. With -Djdk.tls.namedGroups=X25519MLKEM768,x25519 it drops the unknown name without a warning and connects with classical X25519.",
-     "fix": "Move to JDK 25 or newer (post-quantum by default), or use a third-party TLS provider."},
-    {"id": "py-bookworm-conf", "image": "python:3.12-slim-bookworm", "runtime": "python", "wanted": "X25519MLKEM768", "setting": "X25519MLKEM768:X25519",
-     "title": "Python on Debian bookworm: an OpenSSL config asking for ML-KEM",
-     "explain": "Debian bookworm ships OpenSSL 3.0, which has no ML-KEM. This test shows what happens when you ask for it anyway through an OpenSSL config file.",
-     "fix": "Use a base image with OpenSSL 3.5 or newer, e.g. a -trixie image."},
-    {"id": "node20-curve", "image": "node:20-slim", "runtime": "node", "wanted": "X25519MLKEM768", "setting": "X25519MLKEM768:X25519",
-     "title": "Node 20: asking for ML-KEM with ecdhCurve",
-     "explain": "Node 20 bundles OpenSSL 3.0, which has no ML-KEM. This test shows what happens when you ask for it anyway.",
-     "fix": "Move to a Node version that bundles OpenSSL 3.5 or newer."}
-  ]
+  "hybrid1024": {
+   "label": "P-384 + ML-KEM-1024 hybrid",
+   "wanted": "SecP384r1MLKEM1024",
+   "setting": {
+    "python": "SecP384r1MLKEM1024",
+    "curl": "SecP384r1MLKEM1024",
+    "node": "SecP384r1MLKEM1024",
+    "java": "SecP384r1MLKEM1024",
+    "go": "4589",
+    "probe": "4589",
+    "ruby": "SecP384r1MLKEM1024",
+    "php": "SecP384r1MLKEM1024",
+    "dotnet": "SecP384r1MLKEM1024"
+   }
+  },
+  "mlkem1024": {
+   "label": "Pure ML-KEM-1024 (CNSA 2.0)",
+   "wanted": "MLKEM1024",
+   "setting": {
+    "python": "MLKEM1024",
+    "curl": "MLKEM1024",
+    "node": "MLKEM1024",
+    "java": "MLKEM1024",
+    "go": "514",
+    "probe": "514",
+    "ruby": "MLKEM1024",
+    "php": "MLKEM1024",
+    "dotnet": "MLKEM1024"
+   }
+  }
+ },
+ "clients": [
+  {
+   "image": "python:3.12",
+   "runtime": "python",
+   "family": "Python",
+   "note": "short tag"
+  },
+  {
+   "image": "python:3.12-slim",
+   "runtime": "python",
+   "family": "Python",
+   "note": "short tag"
+  },
+  {
+   "image": "python:3.12-slim-bookworm",
+   "runtime": "python",
+   "family": "Python"
+  },
+  {
+   "image": "python:3.13-slim",
+   "runtime": "python",
+   "family": "Python",
+   "note": "short tag"
+  },
+  {
+   "image": "python:3.13-slim-bookworm",
+   "runtime": "python",
+   "family": "Python"
+  },
+  {
+   "image": "python:3.13-slim-trixie",
+   "runtime": "python",
+   "family": "Python"
+  },
+  {
+   "image": "python:3.13-alpine",
+   "runtime": "python",
+   "family": "Python"
+  },
+  {
+   "image": "python:3.14-slim",
+   "runtime": "python",
+   "family": "Python",
+   "note": "short tag"
+  },
+  {
+   "image": "python:3.14-slim-trixie",
+   "runtime": "python",
+   "family": "Python"
+  },
+  {
+   "image": "python:3.14-alpine",
+   "runtime": "python",
+   "family": "Python"
+  },
+  {
+   "image": "python:3.15-slim-trixie",
+   "runtime": "python",
+   "family": "Python"
+  },
+  {
+   "image": "python:3-slim",
+   "runtime": "python",
+   "family": "Python",
+   "note": "short tag"
+  },
+  {
+   "image": "gcr.io/distroless/python3-debian12",
+   "runtime": "python-direct",
+   "family": "Python",
+   "note": "distroless"
+  },
+  {
+   "image": "gcr.io/distroless/python3-debian13",
+   "runtime": "python-direct",
+   "family": "Python",
+   "note": "distroless"
+  },
+  {
+   "image": "cgr.dev/chainguard/python:latest-dev",
+   "runtime": "python",
+   "family": "Python",
+   "note": "Chainguard"
+  },
+  {
+   "image": "eclipse-temurin:17-jre",
+   "runtime": "java",
+   "family": "Java"
+  },
+  {
+   "image": "eclipse-temurin:21",
+   "runtime": "java",
+   "family": "Java",
+   "note": "short tag"
+  },
+  {
+   "image": "eclipse-temurin:21-jre",
+   "runtime": "java",
+   "family": "Java"
+  },
+  {
+   "image": "eclipse-temurin:21-jre-alpine",
+   "runtime": "java",
+   "family": "Java"
+  },
+  {
+   "image": "eclipse-temurin:25",
+   "runtime": "java",
+   "family": "Java",
+   "note": "short tag"
+  },
+  {
+   "image": "eclipse-temurin:25-jre",
+   "runtime": "java",
+   "family": "Java"
+  },
+  {
+   "image": "eclipse-temurin:25-jre-alpine",
+   "runtime": "java",
+   "family": "Java"
+  },
+  {
+   "image": "eclipse-temurin:27-jre",
+   "runtime": "java",
+   "family": "Java"
+  },
+  {
+   "image": "gcr.io/distroless/java21-debian12",
+   "runtime": "java-direct",
+   "family": "Java",
+   "note": "distroless"
+  },
+  {
+   "image": "gcr.io/distroless/java21-debian13",
+   "runtime": "java-direct",
+   "family": "Java",
+   "note": "distroless"
+  },
+  {
+   "image": "gcr.io/distroless/java25-debian13",
+   "runtime": "java-direct",
+   "family": "Java",
+   "note": "distroless"
+  },
+  {
+   "image": "node:20-slim",
+   "runtime": "node",
+   "family": "Node.js"
+  },
+  {
+   "image": "node:22",
+   "runtime": "node",
+   "family": "Node.js",
+   "note": "short tag"
+  },
+  {
+   "image": "node:22-slim",
+   "runtime": "node",
+   "family": "Node.js"
+  },
+  {
+   "image": "node:22-alpine",
+   "runtime": "node",
+   "family": "Node.js"
+  },
+  {
+   "image": "node:24",
+   "runtime": "node",
+   "family": "Node.js",
+   "note": "short tag"
+  },
+  {
+   "image": "node:24-slim",
+   "runtime": "node",
+   "family": "Node.js"
+  },
+  {
+   "image": "node:24-alpine",
+   "runtime": "node",
+   "family": "Node.js"
+  },
+  {
+   "image": "node:26-slim",
+   "runtime": "node",
+   "family": "Node.js"
+  },
+  {
+   "image": "node:lts-slim",
+   "runtime": "node",
+   "family": "Node.js",
+   "note": "short tag"
+  },
+  {
+   "image": "gcr.io/distroless/nodejs22-debian12",
+   "runtime": "node-direct",
+   "family": "Node.js",
+   "note": "distroless"
+  },
+  {
+   "image": "gcr.io/distroless/nodejs24-debian13",
+   "runtime": "node-direct",
+   "family": "Node.js",
+   "note": "distroless"
+  },
+  {
+   "image": "cgr.dev/chainguard/node:latest-dev",
+   "runtime": "node",
+   "family": "Node.js",
+   "note": "Chainguard"
+  },
+  {
+   "image": "golang:1.24",
+   "runtime": "go",
+   "family": "Go"
+  },
+  {
+   "image": "golang:1.25",
+   "runtime": "go",
+   "family": "Go"
+  },
+  {
+   "image": "golang:1.26",
+   "runtime": "go",
+   "family": "Go"
+  },
+  {
+   "image": "golang:1.27",
+   "runtime": "go",
+   "family": "Go"
+  },
+  {
+   "image": "golang:1.26-alpine",
+   "runtime": "go",
+   "family": "Go"
+  },
+  {
+   "image": "golang:alpine",
+   "runtime": "go",
+   "family": "Go",
+   "note": "short tag"
+  },
+  {
+   "image": "golang:latest",
+   "runtime": "go",
+   "family": "Go",
+   "note": "short tag"
+  },
+  {
+   "image": "ruby:3.3-slim",
+   "runtime": "ruby",
+   "family": "Ruby"
+  },
+  {
+   "image": "ruby:3.4-slim",
+   "runtime": "ruby",
+   "family": "Ruby"
+  },
+  {
+   "image": "ruby:3.4",
+   "runtime": "ruby",
+   "family": "Ruby",
+   "note": "short tag"
+  },
+  {
+   "image": "ruby:3.4-alpine",
+   "runtime": "ruby",
+   "family": "Ruby"
+  },
+  {
+   "image": "php:8.2-cli",
+   "runtime": "php",
+   "family": "PHP"
+  },
+  {
+   "image": "php:8.3-cli",
+   "runtime": "php",
+   "family": "PHP"
+  },
+  {
+   "image": "php:8.4-cli",
+   "runtime": "php",
+   "family": "PHP"
+  },
+  {
+   "image": "php:8.5-cli",
+   "runtime": "php",
+   "family": "PHP"
+  },
+  {
+   "image": "php:8.4-cli-alpine",
+   "runtime": "php",
+   "family": "PHP"
+  },
+  {
+   "image": "mcr.microsoft.com/dotnet/runtime:8.0",
+   "runtime": "dotnet",
+   "family": ".NET"
+  },
+  {
+   "image": "mcr.microsoft.com/dotnet/runtime:9.0",
+   "runtime": "dotnet",
+   "family": ".NET"
+  },
+  {
+   "image": "mcr.microsoft.com/dotnet/runtime:10.0",
+   "runtime": "dotnet",
+   "family": ".NET"
+  },
+  {
+   "image": "debian:bookworm-slim",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "debian:trixie-slim",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "debian:stable-slim",
+   "runtime": "curl",
+   "family": "OS (curl)",
+   "note": "short tag"
+  },
+  {
+   "image": "ubuntu:22.04",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "ubuntu:24.04",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "ubuntu:26.04",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "ubuntu:latest",
+   "runtime": "curl",
+   "family": "OS (curl)",
+   "note": "short tag"
+  },
+  {
+   "image": "alpine:3.20",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "alpine:3.22",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "alpine:3.23",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "alpine:latest",
+   "runtime": "curl",
+   "family": "OS (curl)",
+   "note": "short tag"
+  },
+  {
+   "image": "redhat/ubi9-minimal:latest",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "redhat/ubi10-minimal:latest",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "rockylinux/rockylinux:9",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "rockylinux/rockylinux:10",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "almalinux:9",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "almalinux:10",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "amazonlinux:2023",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "fedora:latest",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  },
+  {
+   "image": "cgr.dev/chainguard/wolfi-base:latest",
+   "runtime": "curl",
+   "family": "OS (curl)",
+   "note": "Chainguard"
+  },
+  {
+   "image": "curlimages/curl:latest",
+   "runtime": "curl",
+   "family": "OS (curl)"
+  }
+ ],
+ "servers": [
+  {
+   "image": "nginx:stable",
+   "kind": "nginx",
+   "family": "nginx"
+  },
+  {
+   "image": "nginx:mainline",
+   "kind": "nginx",
+   "family": "nginx"
+  },
+  {
+   "image": "nginx:stable-alpine",
+   "kind": "nginx",
+   "family": "nginx"
+  },
+  {
+   "image": "haproxy:lts",
+   "kind": "haproxy",
+   "family": "HAProxy"
+  },
+  {
+   "image": "caddy:2",
+   "kind": "caddy",
+   "family": "Caddy"
+  }
+ ],
+ "traps": [
+  {
+   "id": "go-old-gomod",
+   "image": "golang:1.26",
+   "runtime": "go",
+   "wanted": "pq-any",
+   "go_mod": "1.23",
+   "title": "Go: an old go line in go.mod turns post-quantum off",
+   "explain": "Go picks its TLS defaults from the go line in your go.mod, not from the toolchain. A project that still says go 1.23 gets pre-1.24 defaults: no ML-KEM, even when built with Go 1.26.",
+   "fix": "Raise the go line in go.mod to 1.24 or newer."
+  },
+  {
+   "id": "go-curve-list",
+   "image": "golang:1.26",
+   "runtime": "go",
+   "wanted": "pq-any",
+   "setting": "29,23",
+   "title": "Go: a \"hardened\" CurvePreferences list drops post-quantum",
+   "explain": "Setting tls.Config.CurvePreferences to {X25519, CurveP256}, a common hardening snippet, replaces Go's defaults, so ML-KEM is never offered. The same list on a Go server refuses post-quantum to every client. Nothing fails; it is just classical.",
+   "fix": "Remove CurvePreferences, or add tls.X25519MLKEM768 to it."
+  },
+  {
+   "id": "jdk21-namedgroups",
+   "image": "eclipse-temurin:21-jre",
+   "runtime": "java",
+   "wanted": "X25519MLKEM768",
+   "setting": "X25519MLKEM768,x25519",
+   "title": "Java 21: asking for ML-KEM silently gives you X25519",
+   "explain": "JDK 21 does not know X25519MLKEM768. With -Djdk.tls.namedGroups=X25519MLKEM768,x25519 it drops the unknown name without a warning and connects with classical X25519.",
+   "fix": "Move to JDK 25 or newer (post-quantum by default), or use a third-party TLS provider."
+  },
+  {
+   "id": "py-bookworm-conf",
+   "image": "python:3.12-slim-bookworm",
+   "runtime": "python",
+   "wanted": "X25519MLKEM768",
+   "setting": "X25519MLKEM768:X25519",
+   "title": "Python on Debian bookworm: an OpenSSL config asking for ML-KEM",
+   "explain": "Debian bookworm ships OpenSSL 3.0, which has no ML-KEM. This test shows what happens when you ask for it anyway through an OpenSSL config file.",
+   "fix": "Use a base image with OpenSSL 3.5 or newer, e.g. a -trixie image."
+  },
+  {
+   "id": "node20-curve",
+   "image": "node:20-slim",
+   "runtime": "node",
+   "wanted": "X25519MLKEM768",
+   "setting": "X25519MLKEM768:X25519",
+   "title": "Node 20: asking for ML-KEM with ecdhCurve",
+   "explain": "Node 20 bundles OpenSSL 3.0, which has no ML-KEM. This test shows what happens when you ask for it anyway.",
+   "fix": "Move to a Node version that bundles OpenSSL 3.5 or newer."
+  }
+ ]
 }

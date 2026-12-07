@@ -7,6 +7,10 @@ import java.security.cert.X509Certificate;
 // so every tested JRE runs the same class. Certificate checking is off: only key exchange is measured.
 public class Sock {
   public static void main(String[] a) {
+    try (BufferedReader os = new BufferedReader(new FileReader("/etc/os-release"))) {
+      for (String l; (l = os.readLine()) != null; )
+        if (l.startsWith("PRETTY_NAME=")) System.out.println("OS " + l.substring(12).replace("\"", ""));
+    } catch (IOException e) { }
     System.out.println("VERSION Java " + System.getProperty("java.runtime.version") + " | " + System.getProperty("java.vendor"));
     try {
       URI u = URI.create(a[0]);

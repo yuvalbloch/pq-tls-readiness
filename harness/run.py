@@ -17,6 +17,21 @@ HERE = Path(__file__).resolve().parent
 REF_IMAGE = "alpine:3.23"          # runs the static pqprobe binary
 PROBE_GO = "golang:1.27"           # builds pqprobe
 JAVA_BUILD = "eclipse-temurin:21-jdk"
+DOTNET_BUILD = "mcr.microsoft.com/dotnet/sdk:8.0"
+OPENSSL_CONF_TEMPLATE = ("openssl_conf = openssl_init\n[openssl_init]\nssl_conf = ssl_sect\n[ssl_sect]\n"
+                         "system_default = sys\n[sys]\nGroups = {}\n")
+OPENSSL_GROUP_SETTINGS = ["SecP384r1MLKEM1024", "MLKEM1024", "X25519MLKEM768:X25519"]
+# Images without a shell: the runtime is started directly. {s} = the test's group setting.
+DIRECT = {
+    "python-direct": {"entrypoint": "/usr/bin/python3", "args": ["/h/clients/client.py"],
+                      "env": lambda s: [f"OPENSSL_CONF=/work/conf/{slug(s)}.cnf"] if s else [],
+                      "note": lambda s: f"SETTING OPENSSL_CONF with Groups = {s}"},
+    "java-direct": {"entrypoint": "/usr/bin/java",
+                    "args_for": lambda s: ([f"-Djdk.tls.namedGroups={s}"] if s else []) + ["-cp", "/work/java", "Sock", "https://pqref:8443/"],
+                    "env": lambda s: [], "note": lambda s: f"SETTING -Djdk.tls.namedGroups={s}"},
+    "node-direct": {"entrypoint": "/nodejs/bin/node", "args": ["/h/clients/client.js"],
+                    "env": lambda s: [], "note": lambda s: f"SETTING tls ecdhCurve = {s}"},
+}
 NET = "pqnet"
 TIMEOUT = 600
 
@@ -30,6 +45,7 @@ STATUSES = {
     "fallback": "Asked for a post-quantum group, silently got a different one",
     "no": "Refused: the requested group is not supported (failed loudly)",
     "error": "Connection failed with default settings",
+    "untested": "Not tested: this runtime has no setting to request this group",
     "infra_error": "Our test setup had a problem; will be retried",
 }
 
@@ -40,6 +56,8 @@ def is_pq(group):
 
 def classify(wanted, res):
     """wanted: 'pq-any' (default settings) or a group name. res: parsed client output."""
+    if res.get("skip"):
+        return "untested"
     if res.get("infra"):
         return "infra_error"
     group = res.get("group")
@@ -54,10 +72,14 @@ def classify(wanted, res):
 
 def parse_output(text):
     """Reads the VERSION / SETTING / RESULT / RESULT_ERR lines printed by a client script or pqprobe client."""
-    res = {"version": None, "settings": []}
+    res = {"version": None, "os": None, "settings": []}
     for line in text.splitlines():
         line = line.strip()
-        if line.startswith("VERSION "):
+        if line.startswith("OS "):
+            res["os"] = line[3:].strip()
+        elif line.startswith("SKIP"):
+            res["skip"] = line[4:].strip() or "no setting"
+        elif line.startswith("VERSION "):
             res["version"] = line[8:].strip()
         elif line.startswith("SETTING "):
             res["settings"].append(line[8:].strip())
@@ -74,7 +96,7 @@ def parse_output(text):
                 res["error"] = "unexpected response: " + body[:300]
             else:
                 res.update(group=j.get("group"), offered=j.get("offered"), tls=j.get("tls"), cipher=j.get("cipher"))
-    if "group" not in res and "error" not in res:
+    if "group" not in res and "error" not in res and "skip" not in res:
         res["infra"] = True
         res["error"] = "no RESULT line (the test did not run to the end)"
     return res
@@ -120,6 +142,16 @@ def prepare(work):
     pull(JAVA_BUILD)
     sh(["docker", "run", "--rm", "-v", f"{HERE / 'clients'}:/h:ro", "-v", f"{work}:/work", JAVA_BUILD,
         "javac", "--release", "17", "-d", "/work/java", "/h/Sock.java"], check=True)
+    # .NET client: built once for net8.0 (RollForward=Major runs it on every newer runtime).
+    pull(DOTNET_BUILD)
+    sh(["docker", "run", "--rm", "-v", f"{HERE / 'clients' / 'dotnet'}:/src:ro", "-v", f"{work}:/work",
+        "-e", "DOTNET_CLI_TELEMETRY_OPTOUT=1", "-e", "DOTNET_NOLOGO=1", DOTNET_BUILD, "sh", "-c",
+        "cp -r /src /tmp/b && cd /tmp/b && dotnet publish -c Release -o /work/dotnet --nologo -v q"], check=True)
+    # OpenSSL config files for images without a shell (distroless): one per group setting.
+    conf = work / "conf"
+    conf.mkdir(exist_ok=True)
+    for g in OPENSSL_GROUP_SETTINGS:
+        (conf / f"{slug(g)}.cnf").write_text(OPENSSL_CONF_TEMPLATE.format(g))
     probe_version = sh(["docker", "run", "--rm", PROBE_GO, "go", "version"]).stdout.split()[2]
     sh(["docker", "network", "rm", NET])
     sh(["docker", "network", "create", NET], check=True)
@@ -136,15 +168,21 @@ def prepare(work):
 
 
 def run_client(work, image, runtime, setting, go_mod=None):
-    cmd = ["docker", "run", "--rm", "--network", NET, "--entrypoint", "sh", "-u", "0",
+    d = DIRECT.get(runtime)
+    cmd = ["docker", "run", "--rm", "--network", NET, "--entrypoint", d["entrypoint"] if d else "sh", "-u", "0",
            "-v", f"{HERE / 'clients'}:/h/clients:ro", "-v", f"{work}:/work:ro",
            "-e", "TARGET=https://pqref:8443/", "-e", f"PQ_SETTING={setting}"]
     if go_mod:
         cmd += ["-e", f"GO_MOD_VERSION={go_mod}"]
-    cmd += [image, f"/h/clients/{runtime}.sh"]
+    if d:
+        for e in d["env"](setting):
+            cmd += ["-e", e]
+        cmd += [image] + (d["args_for"](setting) if "args_for" in d else d["args"])
+    else:
+        cmd += [image, f"/h/clients/{runtime}.sh"]
     try:
         p = sh(cmd)
-        out = p.stdout + ("\n--- stderr ---\n" + p.stderr if p.stderr.strip() else "")
+        out = ((d["note"](setting) + "\n") if d and setting else "") + p.stdout + ("\n--- stderr ---\n" + p.stderr if p.stderr.strip() else "")
     except subprocess.TimeoutExpired:
         out = "TIMEOUT"
     return cmd, out
@@ -191,7 +229,7 @@ def run_server(work, image, kind, variants):
 def write_log(logdir, tid, header, cmds, text):
     lines = [f"# {tid}", *header, ""]
     for c in cmds:
-        lines.append("$ " + " ".join(c))
+        lines.append("$ " + " ".join(c) if c != ["(not run)"] else "(not run)")
     lines += ["", text.rstrip(), ""]
     (logdir / f"{tid}.txt").write_text("\n".join(lines), encoding="utf-8")
 
@@ -204,8 +242,8 @@ def record(rows, logdir, today, *, tid, kind, family, image, runtime, variant, w
     write_log(logdir, tid, header, cmds, text)
     row = {"id": tid, "kind": kind, "family": family, "image": image, "runtime": runtime, "variant": variant,
            "wanted": wanted, "setting": setting, "status": status, "group": res.get("group"), "offered": res.get("offered"),
-           "tls": res.get("tls"), "cipher": res.get("cipher"), "version": res.get("version"), "settings": res["settings"],
-           "error": res.get("error"), "digest": digest, "log": f"{tid}.txt"}
+           "tls": res.get("tls"), "cipher": res.get("cipher"), "version": res.get("version"), "os": res.get("os"),
+           "settings": res["settings"], "error": res.get("error") or res.get("skip"), "digest": digest, "log": f"{tid}.txt"}
     row.update(extra or {})
     rows.append(row)
     print(f"{status:12} {tid}  {res.get('group') or (res.get('error') or '')[:80]}", flush=True)
@@ -223,10 +261,14 @@ def run_all(spec, work, logdir, today, only=None):
             continue
         digest = pull(c["image"])
         for vid, v in variants.items():
-            setting = v["setting"][c["runtime"]]
-            cmd, text = run_client(work, c["image"], c["runtime"], setting)
+            setting = v["setting"].get(c["runtime"].split("-")[0])
+            if setting is None:  # this runtime has no way to request the group: recorded, not run
+                cmd, text = ["(not run)"], "SKIP this runtime has no setting to request this key-exchange group"
+            else:
+                cmd, text = run_client(work, c["image"], c["runtime"], setting)
             record(rows, logdir, today, tid=f"client-{slug(c['image'])}-{vid}", kind="client", family=c["family"], image=c["image"],
-                   runtime=c["runtime"], variant=vid, wanted=v["wanted"], setting=setting, digest=digest, cmds=[cmd], text=text)
+                   runtime=c["runtime"], variant=vid, wanted=v["wanted"], setting=setting, digest=digest, cmds=[cmd], text=text,
+                   extra={"note": c.get("note")})
     for s in spec["servers"]:
         if only and only not in s["image"]:
             continue
@@ -262,15 +304,18 @@ def merge_history(history, rows, today):
         if r["status"] == "infra_error" and h:
             r["stale"] = True
             last = h[-1]
-            r.update(status=last["status"], group=last["group"], version=last["version"])
+            r.update(status=last["status"], group=last["group"], version=last["version"], os=last.get("os"))
+            r["since"], r["first_seen"], r["history"] = last["date"], h[0]["date"], h[-12:]
             continue
         if not h or signature(h[-1]) != signature(r):
             if h and h[-1]["status"] != r["status"]:
                 news.append({"date": today, "id": r["id"], "image": r["image"], "variant": r["variant"],
                              "from": h[-1]["status"], "to": r["status"]})
-            h.append({"date": today, "status": r["status"], "group": r["group"], "version": r["version"], "digest": r["digest"]})
+            h.append({"date": today, "status": r["status"], "group": r["group"], "version": r["version"],
+                      "os": r.get("os"), "digest": r["digest"]})
         r["since"] = h[-1]["date"]
         r["first_seen"] = h[0]["date"]
+        r["history"] = h[-12:]
     return news
 
 
