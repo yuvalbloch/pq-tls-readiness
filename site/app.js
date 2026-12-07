@@ -13,7 +13,8 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 
 // status -> [symbol text, css class, plain-language meaning]
 const SYM = {
-  pq: ["✓ PQ", "pass", "Post-quantum key exchange with default settings"],
+  pq: ["✓ PQ", "pass", "Post-quantum key exchange with default settings, offered in the client's first message"],
+  pq_hrr: ["◐ PQ on retry", "partial", "Post-quantum only because our server asked again; a server that takes the first offer gets classical"],
   classical: ["✗ classical", "fail", "Connects, but with classical key exchange: not quantum-safe, and nothing warns you"],
   yes: ["✓ works", "pass", "Negotiated exactly the requested post-quantum group"],
   fallback: ["⚠ fallback", "fb", "Asked for a post-quantum group, silently connected with a classical one"],
@@ -24,17 +25,27 @@ const SYM = {
   none: ["·", "none", "Not tested"],
 };
 const VARIANTS = ["default", "hybrid1024", "mlkem1024"];
+const SVARIANTS = ["default", "hybrid1024", "mlkem1024", "pq_cfg", "hybrid1024_cfg", "mlkem1024_cfg"];
 const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 const pageOf = img => `${BASE}images/${slug(img)}/`;
-const VLABEL = { default: "Default settings", hybrid1024: "P-384 + ML-KEM-1024 hybrid", mlkem1024: "Pure ML-KEM-1024 (CNSA 2.0)" };
+const VLABEL = { default: "Default settings", hybrid1024: "P-384 + ML-KEM-1024 hybrid", mlkem1024: "Pure ML-KEM-1024 (CNSA 2.0)",
+  pq_cfg: "With one line: post-quantum on", hybrid1024_cfg: "With one line: P-384 + ML-KEM-1024", mlkem1024_cfg: "With one line: pure ML-KEM-1024" };
+const SHORT = { default: "Default settings", hybrid1024: "CNSA hybrid, no config", mlkem1024: "Pure ML-KEM-1024, no config",
+  pq_cfg: "+1 line: PQ on", hybrid1024_cfg: "+1 line: CNSA hybrid", mlkem1024_cfg: "+1 line: pure ML-KEM-1024" };
 const SETTING_HOW = {
   python: v => `OpenSSL config file (OPENSSL_CONF) with <code>Groups = ${esc(v)}</code>`,
   curl: v => `<code>curl --curves ${esc(v)}</code>`,
   node: v => `<code>tls.connect({ecdhCurve: "${esc(v)}"})</code>`,
   java: v => `<code>-Djdk.tls.namedGroups=${esc(v)}</code>`,
   go: v => `<code>tls.Config.CurvePreferences</code> = CurveID(s) ${esc(v)}`,
-  nginx: v => `reference client offers only CurveID(s) ${esc(v)}`, haproxy: v => `reference client offers only CurveID(s) ${esc(v)}`,
-  caddy: v => `reference client offers only CurveID(s) ${esc(v)}`,
+  ruby: v => `<code>OpenSSL::SSL::SSLContext#groups = "${esc(v)}"</code>`,
+  php: v => `<code>CURLOPT_SSL_EC_CURVES = "${esc(v)}"</code>`,
+  dotnet: v => `OpenSSL config file (OPENSSL_CONF) with <code>Groups = ${esc(v)}</code>`,
+};
+const howOf = r => {
+  if (!r.setting) return r.variant.endsWith("_cfg") ? "no configuration setting known for this server" : "none (image defaults)";
+  if (r.kind === "server") return r.variant.endsWith("_cfg") ? `add this line to the server config: <code>${esc(r.setting)}</code>` : `server config unchanged; reference client offers only CurveID(s) ${esc(r.setting)}`;
+  return (SETTING_HOW[r.runtime.split("-")[0]] || (v => esc(v)))(r.setting);
 };
 
 function renderShell() {
@@ -70,7 +81,8 @@ function renderShell() {
   </section>
   <section id="tab-servers" class="tab">
     <p class="note">Each server image runs with a minimal config and <b>its TLS settings left at the defaults</b>. Our reference client (Go) offers post-quantum groups;
-      the cell shows what the server picked. The CNSA columns: the client offers <i>only</i> that group.</p>
+      the cell shows what the server picked. The CNSA columns: the client offers <i>only</i> that group.
+      The “+1 line” columns add <b>one line</b> to the server's config; click a ✓ to see the exact line. A line is shown only if the handshake with it worked.</p>
     <div class="tablewrap"><table id="sgrid"></table></div>
   </section>
   <section id="tab-traps" class="tab">
@@ -105,6 +117,14 @@ function renderShell() {
       <li>Results are tied to the exact image digest tested. When an image tag moves to a new build, the next night tests it, and a changed result is recorded with its date.</li>
       <li>A problem in our own test setup is shown as “?” and never replaces an earlier real result.</li>
     </ul>
+    <h3 id="checks">How we know the results are right</h3>
+    <ul>
+      <li><b>Two independent readings of every handshake.</b> The TLS library on our side reports the negotiated group, and a separate parser reads it again from the raw bytes that crossed the network. If they disagree, the result is not published.</li>
+      <li><b>Known answers every night.</b> A set of control tests has known results (for example, Ubuntu 22.04 must be classical and Go 1.27 must do ML-KEM-1024). If any control comes out different, the whole night is frozen: nothing is published, and we are alerted.</li>
+      <li><b>“Fallback” must be proven.</b> For each runtime, one test must show that our way of requesting a group actually works. If it doesn't, that runtime's fallback results are shown as “not tested”, because the fault could be ours.</li>
+      <li><b>“Post-quantum by default” means first offer.</b> ✓ PQ requires the client to offer post-quantum in its very first message, so it works with servers that take the first offer, not only with servers that insist.</li>
+    </ul>
+    <p class="muted" id="checksnow"></p>
     <h3 id="made">How this was made</h3>
     <p>This is a side project by Yuval Bloch, built as an experiment in AI-driven development: an AI (Claude) planned and wrote all the code, and I reviewed and
       approved each step. That is why the project has one rule it never bends: no human or AI decides a result. Every cell comes from a real TLS handshake,
@@ -130,8 +150,13 @@ function init(data) {
     ? `· <span class="stale">Last run ${esc(D.generated)}: the nightly run is late; results may be out of date.</span>`
     : "· Last run " + esc(D.generated) + ".";
   $("#refv").textContent = D.reference;
+  const C = D.checks || {};
+  if (C.controls) {
+    const okc = C.controls.filter(c => c.ok).length, oks = Object.values(C.settings || {}).filter(x => x.ok).length;
+    $("#checksnow").textContent = `Tonight: ${okc} of ${C.controls.length} known-answer controls passed · ${oks} of ${Object.keys(C.settings || {}).length} runtime setting checks passed · ${C.wire_confirmed} of ${C.connected} connections double-checked from the handshake bytes.`;
+  }
   $("#gen").innerHTML = `Data generated ${esc(D.generated)} · ${ROWS.length} handshake tests` + (D.run_url ? ` · <a href="${esc(D.run_url)}">run log</a>` : "");
-  legend($("#legend"), ["pq", "classical", "yes", "fallback", "no", "infra_error"]);
+  legend($("#legend"), ["pq", "pq_hrr", "classical", "yes", "fallback", "no", "infra_error"]);
   legend($("#legend2"), Object.keys(SYM).filter(k => k !== "none"));
   stats();
   renderGrid("client", $("#cgrid"));
@@ -194,6 +219,7 @@ function stats() {
 }
 
 function renderGrid(kind, el) {
+  const VS = kind === "server" ? SVARIANTS : VARIANTS;
   let imgs = byImage(kind);
   if (kind === "client") {
     const q = ($("#cq").value || "").toLowerCase();
@@ -203,16 +229,16 @@ function renderGrid(kind, el) {
   if (!imgs.length) { el.innerHTML = `<tbody><tr><td class="muted">No images match.</td></tr></tbody>`; return; }
   let fam = null, body = "";
   for (const i of imgs) {
-    if (i.family !== fam) { fam = i.family; body += `<tr class="fam"><td colspan="5">${esc(fam)}</td></tr>`; }
+    if (i.family !== fam) { fam = i.family; body += `<tr class="fam"><td colspan="${VS.length + 2}">${esc(fam)}</td></tr>`; }
     const any = i.v.default || Object.values(i.v)[0];
     const since = i.v.default && i.v.default.since && i.v.default.since !== i.v.default.first_seen ? `<div class="since">changed ${esc(i.v.default.since)}</div>` : "";
     const note = any.note ? `<span class="tag">${esc(any.note)}</span>` : "";
     const os = any.os ? `<div class="since">${esc(any.os)}</div>` : "";
     body += `<tr><td class="img"><a href="${pageOf(i.image)}"><code>${esc(i.image)}</code></a>${note}${since}</td>` +
       `<td class="ver" title="${esc(any.version)}">${esc(any.version || "")}${os}</td>` +
-      VARIANTS.map(v => `<td class="c first">${badge(i.v[v])}</td>`).join("") + `</tr>`;
+      VS.map(v => `<td class="c first">${badge(i.v[v])}</td>`).join("") + `</tr>`;
   }
-  el.innerHTML = `<thead><tr><th>Image</th><th>Runtime / TLS library (tested build)</th>${VARIANTS.map(v => `<th class="core">${esc(VLABEL[v])}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
+  el.innerHTML = `<thead><tr><th>Image</th><th>${kind === "server" ? "Server / TLS library" : "Runtime / TLS library (tested build)"}</th>${VS.map(v => `<th class="core">${esc(kind === "server" ? SHORT[v] : VLABEL[v])}</th>`).join("")}</tr></thead><tbody>${body}</tbody>`;
 }
 
 function trapHappens(r) { return r.status === "classical" || r.status === "fallback"; }
@@ -244,7 +270,13 @@ function renderNews() {
 function showCell(id) {
   const r = ROWS.find(x => x.id === id);
   if (!r) return;
-  const how = r.setting ? (SETTING_HOW[r.runtime] || (v => esc(v)))(r.setting) : "none (image defaults)";
+  const how = howOf(r);
+  const w = r.wire || {};
+  const evidence = w.selected ? `
+      <b>First key share</b><span>${(w.first_key_shares || []).map(g => `<code>${esc(g)}</code>`).join(", ") || "none"} <span class="muted">(what the client sent before any retry)</span></span>
+      <b>Server asked again</b><span>${w.hrr ? `yes (HelloRetryRequest for <code>${esc(w.hrr_group)}</code>)` : "no"}</span>
+      <b>ClientHello size</b><span>${esc(w.client_hello_bytes)} bytes</span>
+      <b>Double-checked</b><span>✓ the group read from the raw handshake bytes matches what the TLS library reported</span>` : "";
   openModal(`<h2><code>${esc(r.image)}</code> · ${esc(VLABEL[r.variant] || r.title || r.variant)}</h2>
     <p><span class="s wide ${SYM[r.status][1]}">${SYM[r.status][0]}</span> ${esc(D.statuses[r.status] || "")}${r.stale ? " (tonight's run had a setup problem; this is the last real result)" : ""}</p>
     <div class="kv">
@@ -254,7 +286,9 @@ function showCell(id) {
       ${r.offered ? `<b>Client offered</b><span>${r.offered.map(g => `<code>${esc(g)}</code>`).join(", ")}</span>` : ""}
       ${r.tls ? `<b>Protocol / cipher</b><span>${esc(r.tls)} · <code>${esc(r.cipher)}</code></span>` : ""}
       ${r.error ? `<b>Error</b><span><code>${esc(r.error)}</code></span>` : ""}
+      ${evidence}
       <b>Runtime / TLS lib</b><span>${esc(r.version || "—")}</span>
+      ${r.os ? `<b>Operating system</b><span>${esc(r.os)}</span>` : ""}
       <b>Image digest</b><span><code>${esc(r.digest || "—")}</code></span>
       <b>Result since</b><span>${esc(r.since || D.generated)}</span>
     </div>

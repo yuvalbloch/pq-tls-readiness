@@ -17,9 +17,11 @@ GA = ('<script async src="https://www.googletagmanager.com/gtag/js?id=G-G88CJRGN
       'function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-G88CJRGNM1");</script>')
 REPO = "https://github.com/yuvalbloch/pq-tls-readiness"
 MAIN = "https://yuvalbloch.com/wild-west/pq-tls/"
-VARIANTS = ["default", "hybrid1024", "mlkem1024"]
-VLABEL = {"default": "Default settings", "hybrid1024": "P-384 + ML-KEM-1024 hybrid (CNSA 2.0)", "mlkem1024": "Pure ML-KEM-1024 (CNSA 2.0)"}
-SYM = {"pq": ("✓ PQ", "pass"), "classical": ("✗ classical", "fail"), "yes": ("✓ works", "pass"), "fallback": ("⚠ fallback", "fb"),
+VARIANTS = ["default", "hybrid1024", "mlkem1024", "pq_cfg", "hybrid1024_cfg", "mlkem1024_cfg"]
+VLABEL = {"default": "Default settings", "hybrid1024": "P-384 + ML-KEM-1024 hybrid (CNSA 2.0)", "mlkem1024": "Pure ML-KEM-1024 (CNSA 2.0)",
+          "pq_cfg": "Server, +1 config line: post-quantum on", "hybrid1024_cfg": "Server, +1 config line: P-384 + ML-KEM-1024",
+          "mlkem1024_cfg": "Server, +1 config line: pure ML-KEM-1024"}
+SYM = {"pq": ("✓ PQ", "pass"), "pq_hrr": ("◐ PQ on retry", "partial"), "classical": ("✗ classical", "fail"), "yes": ("✓ works", "pass"), "fallback": ("⚠ fallback", "fb"),
        "no": ("– refused", "na"), "error": ("! error", "fail"), "untested": ("· not tested", "none"), "infra_error": ("?", "infra")}
 HOW = {
     "python": "an OpenSSL config file (<code>OPENSSL_CONF</code>) with <code>Groups = {}</code>",
@@ -57,6 +59,9 @@ def answer(i):
     img = f"<code>{e(i['image'])}</code>"
     if not d:
         return "Not tested yet."
+    if d["status"] == "pq_hrr":
+        return (f"<b>Only partly.</b> {img} negotiates <code>{e(d['group'])}</code> with our server, but only after the server asked "
+                "again: its first message offers only classical key exchange, so a server that takes the first offer gets classical.")
     if d["status"] == "pq":
         who = "negotiates" if i["kind"] == "client" else "picks"
         return f"<b>Yes.</b> With default settings, {img} {who} <code>{e(d['group'])}</code>, a post-quantum hybrid key exchange."
@@ -92,6 +97,16 @@ def history_html(i):
     return "".join(x[2] for x in rows)
 
 
+def evidence(d):
+    w = (d or {}).get("wire") or {}
+    if not w.get("selected"):
+        return ""
+    ks = ", ".join(f"<code>{e(g)}</code>" for g in w.get("first_key_shares") or []) or "none"
+    return (f"<b>First key share</b><span>{ks} (sent before any retry)</span>"
+            f"<b>Server asked again</b><span>{'yes' if w.get('hrr') else 'no'}</span>"
+            f"<b>Double-checked</b><span>✓ the group read from the raw handshake bytes matches what the TLS library reported</span>")
+
+
 def page(i, imgs, data, url):
     s = slug(i["image"])
     any_r = i["v"].get("default") or next(iter(i["v"].values()))
@@ -105,8 +120,14 @@ def page(i, imgs, data, url):
         r = i["v"].get(v)
         if not r:
             continue
-        how = "none (the image's defaults)" if not r.get("setting") else (
-            HOW.get(r["runtime"].split("-")[0], "the reference client offers only CurveID {}").format(e(r["setting"])))
+        if r["kind"] == "server" and v.endswith("_cfg"):
+            how = f"add to the server config: <code>{e(r['setting'])}</code>" if r.get("setting") else "no setting known for this server"
+        elif not r.get("setting"):
+            how = "none (the image's defaults)"
+        elif r["kind"] == "server":
+            how = f"server config unchanged; the reference client offers only CurveID {e(r['setting'])}"
+        else:
+            how = HOW.get(r["runtime"].split("-")[0], "{}").format(e(r["setting"]))
         res = e(r.get("group") or r.get("error") or "")
         cells += (f'<tr><td>{e(VLABEL[v])}</td><td>{badge(r)}</td><td><code>{res}</code></td><td style="white-space:normal">{how}</td>'
                   f'<td><a href="../../logs/{e(r["log"])}">log</a></td></tr>')
@@ -135,6 +156,7 @@ def page(i, imgs, data, url):
 <b>Operating system</b><span>{e(any_r.get('os') or '—')}</span>
 <b>Runtime / TLS library</b><span>{e(any_r.get('version') or '—')}</span>
 <b>Image digest</b><span><code>{e(any_r.get('digest') or '—')}</code></span>
+{evidence(d)}
 {f'<b>Client offered</b><span>{", ".join(f"<code>{e(g)}</code>" for g in (d.get("offered") or []))}</span>' if d and d.get("offered") else ''}
 </div>
 {alternatives(i, imgs)}

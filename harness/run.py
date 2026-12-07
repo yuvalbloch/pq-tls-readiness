@@ -13,6 +13,8 @@ Outputs in --out: data/results.json and logs/<test id>.txt. History lives in --s
 import argparse, datetime, json, os, re, shutil, subprocess, sys, time
 from pathlib import Path
 
+import wire
+
 HERE = Path(__file__).resolve().parent
 REF_IMAGE = "alpine:3.23"          # runs the static pqprobe binary
 PROBE_GO = "golang:1.27"           # builds pqprobe
@@ -39,7 +41,8 @@ TIMEOUT = 600
 # ---------- result semantics (the only place a status is set) ----------
 
 STATUSES = {
-    "pq": "Post-quantum key exchange negotiated",
+    "pq": "Post-quantum key exchange negotiated, offered in the client's first message",
+    "pq_hrr": "Post-quantum only because our server asked again; a server that takes the client's first offer gets classical",
     "classical": "Connected, but with classical (not post-quantum) key exchange",
     "yes": "Negotiated exactly the requested group",
     "fallback": "Asked for a post-quantum group, silently got a different one",
@@ -54,17 +57,29 @@ def is_pq(group):
     return bool(group) and "MLKEM" in group.upper()
 
 
-def classify(wanted, res):
-    """wanted: 'pq-any' (default settings) or a group name. res: parsed client output."""
+def classify(wanted, res, kind="client"):
+    """wanted: 'pq-any' (default settings) or a group name. res: parsed client output.
+    A connected result counts only if the group read from the raw handshake bytes (wire.py) matches the group
+    Go's TLS library reported; otherwise it is a setup problem, never a result."""
     if res.get("skip"):
         return "untested"
     if res.get("infra"):
         return "infra_error"
     group = res.get("group")
+    if group and not res.get("error"):
+        w = res.get("wire") or {}
+        if w.get("error") or w.get("selected") != group:
+            res["error"] = ("handshake bytes could not be checked: " + w["error"]) if w.get("error") else                 f"methods disagree: TLS library says {group}, handshake bytes say {w.get('selected')}"
+            res["infra"] = True
+            return "infra_error"
     if wanted == "pq-any":
         if res.get("error"):
             return "error"
-        return "pq" if is_pq(group) else "classical"
+        if not is_pq(group):
+            return "classical"
+        if kind == "client" and not res["wire"].get("first_flight_pq"):
+            return "pq_hrr"
+        return "pq"
     if res.get("error"):
         return "no"
     return "yes" if group == wanted else "fallback"
@@ -96,6 +111,7 @@ def parse_output(text):
                 res["error"] = "unexpected response: " + body[:300]
             else:
                 res.update(group=j.get("group"), offered=j.get("offered"), tls=j.get("tls"), cipher=j.get("cipher"))
+                res["wire"] = wire.parse(j["wire"]) if j.get("wire") else {"error": "no handshake bytes recorded"}
     if "group" not in res and "error" not in res and "skip" not in res:
         res["infra"] = True
         res["error"] = "no RESULT line (the test did not run to the end)"
@@ -188,36 +204,60 @@ def run_client(work, image, runtime, setting, go_mod=None):
     return cmd, out
 
 
+# Server images: config templates (harness/servers/) and where they go in the container. "#GROUPS#" in a template
+# is replaced by the one setting under test (nothing, or a server-specific default, for the default-settings test).
 SERVER_SETUP = {
-    "nginx": (["-v", "{h}/servers/nginx.conf:/etc/nginx/nginx.conf:ro"], ["sh", "-c", "nginx -V 2>&1 | grep -i 'openssl' | head -1"]),
-    "haproxy": (["-v", "{h}/servers/haproxy.cfg:/usr/local/etc/haproxy/haproxy.cfg:ro"], ["sh", "-c", "haproxy -vv 2>&1 | grep -iE '^HAProxy version|OpenSSL library' | tr '\\n' ' '"]),
-    "caddy": (["-v", "{h}/servers/Caddyfile:/etc/caddy/Caddyfile:ro"], ["caddy", "version"]),
+    "nginx": {"files": [("nginx.conf", "/etc/nginx/nginx.conf")],
+              "version": ["sh", "-c", "nginx -V 2>&1 | grep -i 'openssl' | head -1"]},
+    "httpd": {"files": [("httpd.conf", "/usr/local/apache2/conf/httpd.conf")], "version": ["httpd", "-v"]},
+    "haproxy": {"files": [("haproxy.cfg", "/usr/local/etc/haproxy/haproxy.cfg")],
+                "version": ["sh", "-c", "haproxy -vv 2>&1 | grep -iE '^HAProxy version|OpenSSL library' | tr '\\n' ' '"]},
+    "caddy": {"files": [("Caddyfile", "/etc/caddy/Caddyfile")], "version": ["caddy", "version"]},
+    "traefik": {"files": [("traefik.yml", "/etc/traefik/traefik.yml"), ("traefik-dynamic.yml", "/etc/traefik/dynamic.yml")],
+                "version": ["traefik", "version"]},
+    "envoy": {"files": [("envoy.yaml", "/etc/envoy/envoy.yaml")], "version": ["envoy", "--version"]},
 }
 
 
-def run_server(work, image, kind, variants):
-    mounts, vcmd = SERVER_SETUP[kind]
-    mounts = [m.replace("{h}", str(HERE)) for m in mounts]
+def render_server_config(work, kind, tag, subst):
+    """Writes the server's config files with the tested setting in place; returns docker -v arguments."""
+    d = work / "srvconf" / f"{kind}-{tag}"
+    d.mkdir(parents=True, exist_ok=True)
+    mounts = []
+    for name, dest in SERVER_SETUP[kind]["files"]:
+        lines = (HERE / "servers" / name).read_text().splitlines()
+        lines = [l if l.lstrip().startswith("# ") else l.replace("#GROUPS#", subst) for l in lines]
+        (d / name).write_text("\n".join(lines) + "\n")
+        (d / name).chmod(0o644)
+        mounts += ["-v", f"{d / name}:{dest}:ro"]
+    return mounts
+
+
+def run_server(work, image, kind, probes, subst="", tag="default", line=None):
+    """Starts the server image with its config (plus the tested setting), then connects with pqprobe once per
+    entry in probes ({variant: CurveIDs the client offers, "" = Go's defaults})."""
+    mounts = render_server_config(work, kind, tag, subst)
     sh(["docker", "rm", "-f", "pqsrv"])
     start = ["docker", "run", "-d", "--name", "pqsrv", "--network", NET, "-v", f"{work / 'certs'}:/certs:ro"] + mounts + [image]
     sh(start)
     out = {}
     try:
         ok = False
-        for _ in range(30):
+        for _ in range(20):
             p = sh(["docker", "run", "--rm", "--network", NET, "-v", f"{work}:/work:ro", REF_IMAGE, "/work/pqprobe", "client", "pqsrv:8443"])
-            if p.stdout.startswith("RESULT "):
+            if p.stdout.startswith("RESULT"):
                 ok = True
                 break
             time.sleep(1)
-        version = sh(["docker", "exec", "pqsrv"] + vcmd).stdout.strip()
-        logs = sh(["docker", "logs", "pqsrv"]).stdout[-3000:]
-        for vid, ids in variants.items():
+        version = sh(["docker", "exec", "pqsrv"] + SERVER_SETUP[kind]["version"]).stdout.strip().replace("\n", " ")
+        logs = (lambda p: (p.stdout + p.stderr)[-3000:])(sh(["docker", "logs", "pqsrv"]))
+        for vid, ids in probes.items():
             cmd = ["docker", "run", "--rm", "--network", NET, "-v", f"{work}:/work:ro", REF_IMAGE, "/work/pqprobe", "client", "pqsrv:8443"] + ([ids] if ids else [])
             p = sh(cmd)
-            text = f"VERSION {version}\n" + (f"SETTING reference client offers only CurveID(s) {ids}\n" if ids else "") + p.stdout + p.stderr
-            if not ok:
-                text += "\n(server did not come up)\n" + logs
+            text = (f"VERSION {version}\n" if version else "") + (f"SETTING server config: {line}\n" if line else "") + \
+                (f"SETTING reference client offers only CurveID(s) {ids}\n" if ids else "") + p.stdout + p.stderr
+            if not ok or not p.stdout.startswith("RESULT "):
+                text += ("\n(the server did not come up with this config)" if not ok else "") + "\n--- server log (end) ---\n" + logs
             out[vid] = (start, cmd, text)
     finally:
         sh(["docker", "rm", "-f", "pqsrv"])
@@ -236,14 +276,15 @@ def write_log(logdir, tid, header, cmds, text):
 
 def record(rows, logdir, today, *, tid, kind, family, image, runtime, variant, wanted, setting, digest, cmds, text, extra=None):
     res = parse_output(text)
-    status = classify(wanted, res)
+    status = classify(wanted, res, kind)
     header = [f"date: {today}", f"image: {image}", f"digest: {digest}", f"variant: {variant}",
               f"wanted: {wanted}", f"status: {status} ({STATUSES[status]})"]
     write_log(logdir, tid, header, cmds, text)
     row = {"id": tid, "kind": kind, "family": family, "image": image, "runtime": runtime, "variant": variant,
            "wanted": wanted, "setting": setting, "status": status, "group": res.get("group"), "offered": res.get("offered"),
            "tls": res.get("tls"), "cipher": res.get("cipher"), "version": res.get("version"), "os": res.get("os"),
-           "settings": res["settings"], "error": res.get("error") or res.get("skip"), "digest": digest, "log": f"{tid}.txt"}
+           "settings": res["settings"], "error": res.get("error") or res.get("skip"), "digest": digest, "log": f"{tid}.txt",
+           "wire": {k: v for k, v in (res.get("wire") or {}).items() if k != "client_groups"} or None}
     row.update(extra or {})
     rows.append(row)
     print(f"{status:12} {tid}  {res.get('group') or (res.get('error') or '')[:80]}", flush=True)
@@ -269,15 +310,31 @@ def run_all(spec, work, logdir, today, only=None):
             record(rows, logdir, today, tid=f"client-{slug(c['image'])}-{vid}", kind="client", family=c["family"], image=c["image"],
                    runtime=c["runtime"], variant=vid, wanted=v["wanted"], setting=setting, digest=digest, cmds=[cmd], text=text,
                    extra={"note": c.get("note")})
+    ss = spec.get("server_settings", {})
     for s in spec["servers"]:
         if only and only not in s["image"]:
             continue
         digest = pull(s["image"])
-        out = run_server(work, s["image"], s["kind"], {vid: v["setting"]["probe"] for vid, v in variants.items()})
+        kind_set = ss.get(s["kind"], {})
+        out = run_server(work, s["image"], s["kind"], {vid: v["setting"]["probe"] for vid, v in variants.items()},
+                         subst=kind_set.get("_default", ""))
         for vid, (start, cmd, text) in out.items():
             record(rows, logdir, today, tid=f"server-{slug(s['image'])}-{vid}", kind="server", family=s["family"], image=s["image"],
                    runtime=s["kind"], variant=vid, wanted=variants[vid]["wanted"], setting=variants[vid]["setting"]["probe"],
                    digest=digest, cmds=[start, cmd], text=text)
+        # One config line per test: does adding it give the server this group? Shown as a recommendation only if it worked.
+        for vid, cv in ss.get("variants", {}).items():
+            cfg = kind_set.get(vid)
+            tid = f"server-{slug(s['image'])}-{vid}"
+            if not cfg:
+                record(rows, logdir, today, tid=tid, kind="server", family=s["family"], image=s["image"], runtime=s["kind"],
+                       variant=vid, wanted=cv["wanted"], setting=None, digest=digest, cmds=[["(not run)"]],
+                       text="SKIP no configuration setting known for this server")
+                continue
+            o = run_server(work, s["image"], s["kind"], {vid: cv["probe"]}, subst=cfg.get("subst", cfg["line"]), tag=vid, line=cfg["line"])
+            start, cmd, text = o[vid]
+            record(rows, logdir, today, tid=tid, kind="server", family=s["family"], image=s["image"], runtime=s["kind"],
+                   variant=vid, wanted=cv["wanted"], setting=cfg["line"], digest=digest, cmds=[start, cmd], text=text)
     for t in spec["traps"]:
         if only and only not in t["image"]:
             continue
@@ -287,6 +344,41 @@ def run_all(spec, work, logdir, today, only=None):
                variant=t["id"], wanted=t["wanted"], setting=t.get("setting", ""), digest=digest, cmds=[cmd], text=text,
                extra={k: t[k] for k in ("title", "explain", "fix")})
     return rows
+
+
+# ---------- verification ----------
+
+def apply_setting_checks(rows, spec):
+    """For each runtime, one test must show that the runtime's way of requesting a group works. If it doesn't,
+    a 'fallback' result of that runtime could be our method's fault rather than the runtime's, so it is not counted."""
+    by_id = {r["id"]: r for r in rows}
+    out = {}
+    for rt, tid in spec.get("setting_checks", {}).items():
+        r = by_id.get(tid)
+        ok = bool(r) and r["status"] == "yes"
+        out[rt] = {"check": tid, "status": r["status"] if r else "missing", "ok": ok}
+        if ok or not r:
+            continue
+        for x in rows:
+            if x["runtime"] == rt and x["status"] == "fallback":
+                x["status"] = "untested"
+                x["error"] = (f"Not counted: tonight we could not confirm that this runtime's group setting works "
+                              f"(check {tid} = {r['status']}), so a fallback might be our method's fault.")
+    return out
+
+
+def check_controls(rows, spec):
+    """Known answers. Returns (results, failures). Any failure freezes the night: nothing is published."""
+    by_id = {r["id"]: r for r in rows}
+    res, fails = [], []
+    for c in spec.get("controls", []):
+        r = by_id.get(c["id"])
+        got = r["status"] if r else "missing"
+        ok = got == c["expect"]
+        res.append({**c, "got": got, "ok": ok})
+        if not ok:
+            fails.append(res[-1])
+    return res, fails
 
 
 # ---------- history and export ----------
@@ -319,9 +411,9 @@ def merge_history(history, rows, today):
     return news
 
 
-def export(out, rows, spec, news_all, today, probe_version, run_url):
+def export(out, rows, spec, news_all, today, probe_version, run_url, checks=None):
     data = {
-        "generated": today, "run_url": run_url, "reference": f"pqprobe built with {probe_version}",
+        "generated": today, "run_url": run_url, "reference": f"pqprobe built with {probe_version}", "checks": checks or {},
         "statuses": STATUSES,
         "variants": {k: {"label": v["label"], "wanted": v["wanted"]} for k, v in spec["variants"].items()},
         "rows": rows, "news": news_all[-60:],
@@ -352,13 +444,25 @@ def main():
     finally:
         sh(["docker", "rm", "-f", "pqref"])
         sh(["docker", "network", "rm", NET])
+    checks = {}
+    if not a.only:
+        controls, fails = check_controls(rows, spec)
+        checks = {"controls": controls, "settings": apply_setting_checks(rows, spec),
+                  "wire_confirmed": sum(bool(r.get("wire") and r["wire"].get("selected")) and r["status"] != "infra_error" for r in rows),
+                  "connected": sum(bool(r.get("group")) for r in rows)}
+        (out / "checks.json").write_text(json.dumps(checks, indent=1))
+        if fails:
+            print("CONTROLS FAILED: tonight's results are frozen and will not be published.")
+            for f in fails:
+                print(f"  {f['id']}: expected {f['expect']}, got {f['got']}  ({f['why']})")
+            sys.exit(3)
     hist_file, news_file = state / "history.json", state / "news.json"
     history = json.loads(hist_file.read_text()) if hist_file.exists() else {}
     news_all = json.loads(news_file.read_text()) if news_file.exists() else []
     news_all += merge_history(history, rows, today)
     hist_file.write_text(json.dumps(history, indent=1))
     news_file.write_text(json.dumps(news_all, indent=1))
-    export(out, rows, spec, news_all, today, probe_version, a.run_url)
+    export(out, rows, spec, news_all, today, probe_version, a.run_url, checks)
     bad = sum(r["status"] == "infra_error" for r in rows)
     print(f"{len(rows)} tests, {bad} infra errors")
     sys.exit(1 if rows and bad > len(rows) / 4 else 0)

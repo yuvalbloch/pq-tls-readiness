@@ -1,0 +1,9 @@
+# Minimal Traefik static config: one TLS entry point, routes from traefik-dynamic.yml.
+entryPoints:
+  web:
+    address: ":8443"
+providers:
+  file:
+    filename: /etc/traefik/dynamic.yml
+log:
+  level: WARN

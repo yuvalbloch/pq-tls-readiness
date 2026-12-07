@@ -143,3 +143,5 @@ tr.fam td { background: var(--bg); font-weight: 600; color: var(--muted); font-s
 .stale { color: var(--part); font-weight: 600; }
 td.img a { color: var(--fg); text-decoration: none; }
 td.img a:hover code { text-decoration: underline; }
+.s.partial { background: var(--part-bg); color: var(--part); }
+#sgrid th.core { white-space: normal; min-width: 92px; font-size: 12.5px; }

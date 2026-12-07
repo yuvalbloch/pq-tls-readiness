@@ -1,0 +1,14 @@
+# Minimal Traefik dynamic config: our certificate; TLS options at the defaults, except the one setting tested (#GROUPS#).
+http:
+  routers:
+    r:
+      rule: "PathPrefix(`/`)"
+      entryPoints: [web]
+      service: noop@internal
+      tls: {}
+tls:
+  certificates:
+    - certFile: /certs/srv.pem
+      keyFile: /certs/srv-key.pem
+  options:
+    default: #GROUPS#

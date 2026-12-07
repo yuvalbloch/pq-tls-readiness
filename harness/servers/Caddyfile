@@ -1,10 +1,12 @@
-# Minimal Caddy: our own certificate, TLS settings left at Caddy's defaults.
+# Minimal Caddy: our own certificate, TLS settings at Caddy's defaults, except the one line tested (#GROUPS#).
 {
 	auto_https off
 	admin off
 }
 
 :8443 {
-	tls /certs/srv.pem /certs/srv-key.pem
+	tls /certs/srv.pem /certs/srv-key.pem {
+		#GROUPS#
+	}
 	respond "ok"
 }

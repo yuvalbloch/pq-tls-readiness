@@ -11,8 +11,10 @@ package main
 
 import (
 	"crypto/tls"
+	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"net"
 	"net/http"
 	"os"
 	"strconv"
@@ -25,6 +27,69 @@ type report struct {
 	Offered []string `json:"offered,omitempty"`
 	TLS     string   `json:"tls"`
 	Cipher  string   `json:"cipher"`
+	Wire    *wire    `json:"wire,omitempty"`
+}
+
+// wire holds the raw bytes of the start of the connection, exactly as they crossed the socket, in both directions.
+// harness/wire.py reads the handshake from these bytes with its own parser, independently of Go's TLS library,
+// and the two answers must agree. Only the unencrypted start of the handshake is needed.
+type wire struct {
+	C2S string `json:"c2s"` // client to server, base64
+	S2C string `json:"s2c"` // server to client, base64
+}
+
+const tapLimit = 12 << 10
+
+// tapConn records the first bytes read from and written to a connection.
+type tapConn struct {
+	net.Conn
+	mu       sync.Mutex
+	in, out  []byte
+}
+
+func (t *tapConn) Read(b []byte) (int, error) {
+	n, err := t.Conn.Read(b)
+	t.mu.Lock()
+	if room := tapLimit - len(t.in); room > 0 && n > 0 {
+		t.in = append(t.in, b[:min(n, room)]...)
+	}
+	t.mu.Unlock()
+	return n, err
+}
+
+func (t *tapConn) Write(b []byte) (int, error) {
+	t.mu.Lock()
+	if room := tapLimit - len(t.out); room > 0 {
+		t.out = append(t.out, b[:min(len(b), room)]...)
+	}
+	t.mu.Unlock()
+	return t.Conn.Write(b)
+}
+
+// snapshot returns (bytes the client sent, bytes the server sent), seen from either end.
+func (t *tapConn) snapshot(isServer bool) *wire {
+	t.mu.Lock()
+	defer t.mu.Unlock()
+	c2s, s2c := t.in, t.out
+	if !isServer {
+		c2s, s2c = t.out, t.in
+	}
+	return &wire{C2S: base64.StdEncoding.EncodeToString(c2s), S2C: base64.StdEncoding.EncodeToString(s2c)}
+}
+
+type tapListener struct {
+	net.Listener
+	conns *sync.Map
+}
+
+func (l tapListener) Accept() (net.Conn, error) {
+	c, err := l.Listener.Accept()
+	if err != nil {
+		return nil, err
+	}
+	t := &tapConn{Conn: c}
+	l.conns.Store(c.RemoteAddr().String(), t)
+	return t, nil
 }
 
 func names(ids []tls.CurveID) []string {
@@ -75,6 +140,7 @@ func server(addr, certFile, keyFile string) {
 		os.Exit(1)
 	}
 	var offered sync.Map // remote addr -> []string
+	var taps sync.Map    // remote addr -> *tapConn
 	cfg := &tls.Config{
 		Certificates: []tls.Certificate{cert},
 		MinVersion:   tls.VersionTLS12,
@@ -91,14 +157,25 @@ func server(addr, certFile, keyFile string) {
 		if o, ok := offered.Load(r.RemoteAddr); ok {
 			rep.Offered = o.([]string)
 		}
+		if t, ok := taps.Load(r.RemoteAddr); ok {
+			rep.Wire = t.(*tapConn).snapshot(true)
+			taps.Delete(r.RemoteAddr)
+		}
 		b, _ := json.Marshal(rep)
-		fmt.Println(string(b))
+		fmt.Println(rep.Group, r.RemoteAddr)
 		w.Header().Set("Content-Type", "application/json")
+		// An explicit length keeps the body unchunked: the simple test clients read it as one line.
+		w.Header().Set("Content-Length", strconv.Itoa(len(b)))
 		w.Write(b)
 	})
-	srv := &http.Server{Addr: addr, Handler: h, TLSConfig: cfg}
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	srv := &http.Server{Handler: h}
 	fmt.Println("listening", addr)
-	fmt.Fprintln(os.Stderr, srv.ListenAndServeTLS("", ""))
+	fmt.Fprintln(os.Stderr, srv.Serve(tls.NewListener(tapListener{ln, &taps}, cfg)))
 	os.Exit(1)
 }
 
@@ -107,13 +184,22 @@ func client(addr, ids string) {
 	if ids != "" {
 		cfg.CurvePreferences = parseIDs(ids)
 	}
-	c, err := tls.Dial("tcp", addr, cfg)
+	host, _, _ := net.SplitHostPort(addr)
+	cfg.ServerName = host
+	raw, err := net.Dial("tcp", addr)
 	if err != nil {
 		fmt.Println("RESULT_ERR", err)
 		return
 	}
+	t := &tapConn{Conn: raw}
+	c := tls.Client(t, cfg)
 	defer c.Close()
+	if err := c.Handshake(); err != nil {
+		fmt.Println("RESULT_ERR", err)
+		return
+	}
 	st := c.ConnectionState()
-	b, _ := json.Marshal(report{Group: st.CurveID.String(), TLS: tls.VersionName(st.Version), Cipher: tls.CipherSuiteName(st.CipherSuite)})
+	b, _ := json.Marshal(report{Group: st.CurveID.String(), TLS: tls.VersionName(st.Version), Cipher: tls.CipherSuiteName(st.CipherSuite),
+		Wire: t.snapshot(false)})
 	fmt.Println("RESULT", string(b))
 }

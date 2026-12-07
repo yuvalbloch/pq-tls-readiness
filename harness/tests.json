@@ -356,6 +356,16 @@
    "family": ".NET"
   },
   {
+   "image": "mcr.microsoft.com/dotnet/runtime:10.0-resolute",
+   "runtime": "dotnet",
+   "family": ".NET"
+  },
+  {
+   "image": "mcr.microsoft.com/dotnet/runtime:10.0-alpine",
+   "runtime": "dotnet",
+   "family": ".NET"
+  },
+  {
    "image": "debian:bookworm-slim",
    "runtime": "curl",
    "family": "OS (curl)"
@@ -482,6 +492,11 @@
    "family": "nginx"
   },
   {
+   "image": "httpd:2.4",
+   "kind": "httpd",
+   "family": "Apache httpd"
+  },
+  {
    "image": "haproxy:lts",
    "kind": "haproxy",
    "family": "HAProxy"
@@ -490,6 +505,16 @@
    "image": "caddy:2",
    "kind": "caddy",
    "family": "Caddy"
+  },
+  {
+   "image": "traefik:v3",
+   "kind": "traefik",
+   "family": "Traefik"
+  },
+  {
+   "image": "envoyproxy/envoy:v1.40-latest",
+   "kind": "envoy",
+   "family": "Envoy"
   }
  ],
  "traps": [
@@ -543,5 +568,160 @@
    "explain": "Node 20 bundles OpenSSL 3.0, which has no ML-KEM. This test shows what happens when you ask for it anyway.",
    "fix": "Move to a Node version that bundles OpenSSL 3.5 or newer."
   }
- ]
+ ],
+ "controls": [
+  {
+   "id": "client-ubuntu-22-04-default",
+   "expect": "classical",
+   "why": "Ubuntu 22.04 ships OpenSSL 3.0, which has no ML-KEM."
+  },
+  {
+   "id": "client-debian-bookworm-slim-hybrid1024",
+   "expect": "no",
+   "why": "curl on Debian 12 (OpenSSL 3.0) cannot set an unknown group and says so."
+  },
+  {
+   "id": "client-debian-trixie-slim-mlkem1024",
+   "expect": "yes",
+   "why": "Debian 13 ships OpenSSL 3.5, which supports pure ML-KEM-1024."
+  },
+  {
+   "id": "client-golang-1-27-default",
+   "expect": "pq",
+   "why": "Go 1.24 and later offer X25519MLKEM768 by default."
+  },
+  {
+   "id": "client-golang-1-27-mlkem1024",
+   "expect": "yes",
+   "why": "Go 1.27 added pure ML-KEM-1024 (tls.MLKEM1024)."
+  },
+  {
+   "id": "client-golang-1-25-hybrid1024",
+   "expect": "no",
+   "why": "SecP384r1MLKEM1024 arrived in Go 1.26."
+  },
+  {
+   "id": "client-eclipse-temurin-21-jre-hybrid1024",
+   "expect": "no",
+   "why": "JDK 21 has no ML-KEM groups and rejects the setting at startup."
+  },
+  {
+   "id": "client-eclipse-temurin-27-jre-default",
+   "expect": "pq",
+   "why": "JDK 27 offers X25519MLKEM768 by default."
+  },
+  {
+   "id": "trap-go-old-gomod",
+   "expect": "classical",
+   "why": "A go 1.23 line in go.mod restores pre-1.24 defaults (no ML-KEM)."
+  }
+ ],
+ "setting_checks": {
+  "python": "client-python-3-14-slim-trixie-mlkem1024",
+  "python-direct": "client-gcr-io-distroless-python3-debian13-mlkem1024",
+  "dotnet": "client-mcr-microsoft-com-dotnet-runtime-10-0-resolute-mlkem1024",
+  "java": "client-eclipse-temurin-27-jre-hybrid1024",
+  "java-direct": "client-gcr-io-distroless-java25-debian13-hybrid1024",
+  "node": "client-node-24-slim-mlkem1024",
+  "node-direct": "client-gcr-io-distroless-nodejs24-debian13-mlkem1024",
+  "curl": "client-debian-trixie-slim-mlkem1024",
+  "ruby": "client-ruby-3-4-slim-mlkem1024",
+  "php": "client-php-8-4-cli-mlkem1024",
+  "go": "client-golang-1-27-mlkem1024"
+ },
+ "_comment_controls": "controls: known answers. If any control comes out different, the whole night is frozen (nothing published, the owner is alerted). setting_checks: for each runtime, one test that must show the runtime's group setting works; if it doesn't, that runtime's 'fallback' results are not counted (shown as not tested).",
+ "server_settings": {
+  "_comment": "Config variants for server images: wanted group, and per server the line to add. Empty = no setting known.",
+  "variants": {
+   "pq_cfg": {
+    "label": "Turn on post-quantum",
+    "wanted": "X25519MLKEM768",
+    "probe": ""
+   },
+   "hybrid1024_cfg": {
+    "label": "Set P-384 + ML-KEM-1024",
+    "wanted": "SecP384r1MLKEM1024",
+    "probe": "4589"
+   },
+   "mlkem1024_cfg": {
+    "label": "Set pure ML-KEM-1024",
+    "wanted": "MLKEM1024",
+    "probe": "514"
+   }
+  },
+  "nginx": {
+   "pq_cfg": {
+    "line": "ssl_ecdh_curve X25519MLKEM768:X25519;"
+   },
+   "hybrid1024_cfg": {
+    "line": "ssl_ecdh_curve SecP384r1MLKEM1024;"
+   },
+   "mlkem1024_cfg": {
+    "line": "ssl_ecdh_curve MLKEM1024;"
+   }
+  },
+  "httpd": {
+   "pq_cfg": {
+    "line": "SSLOpenSSLConfCmd Groups X25519MLKEM768:X25519"
+   },
+   "hybrid1024_cfg": {
+    "line": "SSLOpenSSLConfCmd Groups SecP384r1MLKEM1024"
+   },
+   "mlkem1024_cfg": {
+    "line": "SSLOpenSSLConfCmd Groups MLKEM1024"
+   }
+  },
+  "haproxy": {
+   "pq_cfg": {
+    "line": "curves X25519MLKEM768:X25519"
+   },
+   "hybrid1024_cfg": {
+    "line": "curves SecP384r1MLKEM1024"
+   },
+   "mlkem1024_cfg": {
+    "line": "curves MLKEM1024"
+   }
+  },
+  "caddy": {
+   "pq_cfg": {
+    "line": "curves x25519mlkem768 x25519"
+   },
+   "hybrid1024_cfg": {
+    "line": "curves secp384r1mlkem1024"
+   },
+   "mlkem1024_cfg": {
+    "line": "curves mlkem1024"
+   }
+  },
+  "traefik": {
+   "_default": "{}",
+   "pq_cfg": {
+    "line": "curvePreferences: [X25519MLKEM768, X25519]",
+    "subst": "{ curvePreferences: [X25519MLKEM768, X25519] }"
+   },
+   "hybrid1024_cfg": {
+    "line": "curvePreferences: [SecP384r1MLKEM1024]",
+    "subst": "{ curvePreferences: [SecP384r1MLKEM1024] }"
+   },
+   "mlkem1024_cfg": {
+    "line": "curvePreferences: [MLKEM1024]",
+    "subst": "{ curvePreferences: [MLKEM1024] }"
+   }
+  },
+  "envoy": {
+   "_default": "{}",
+   "pq_cfg": {
+    "line": "tls_params: { ecdh_curves: [X25519MLKEM768, X25519] }",
+    "subst": "{ ecdh_curves: [X25519MLKEM768, X25519] }"
+   },
+   "hybrid1024_cfg": {
+    "line": "tls_params: { ecdh_curves: [SecP384r1MLKEM1024] }",
+    "subst": "{ ecdh_curves: [SecP384r1MLKEM1024] }"
+   },
+   "mlkem1024_cfg": {
+    "line": "tls_params: { ecdh_curves: [MLKEM1024] }",
+    "subst": "{ ecdh_curves: [MLKEM1024] }"
+   }
+  }
+ }
 }
