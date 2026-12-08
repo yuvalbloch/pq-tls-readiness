@@ -1,0 +1,26 @@
+name: Confirm first-offer finding
+
+# One-off check, started by hand: reads the traffic with Wireshark (tshark) and tests the "PQ on retry" clients
+# against real server images. Results are in the job summary and the "confirm" artifact (including the .pcap files).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - run: python harness/confirm_first_offer.py --out confirm --work /tmp/pqwork
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: confirm
+          path: confirm
+          retention-days: 90

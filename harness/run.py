@@ -183,11 +183,11 @@ def prepare(work):
     raise RuntimeError("reference server did not start:\n" + sh(["docker", "logs", "pqref"]).stdout)
 
 
-def run_client(work, image, runtime, setting, go_mod=None):
+def run_client(work, image, runtime, setting, go_mod=None, target="https://pqref:8443/"):
     d = DIRECT.get(runtime)
     cmd = ["docker", "run", "--rm", "--network", NET, "--entrypoint", d["entrypoint"] if d else "sh", "-u", "0",
            "-v", f"{HERE / 'clients'}:/h/clients:ro", "-v", f"{work}:/work:ro",
-           "-e", "TARGET=https://pqref:8443/", "-e", f"PQ_SETTING={setting}"]
+           "-e", f"TARGET={target}", "-e", f"PQ_SETTING={setting}"]
     if go_mod:
         cmd += ["-e", f"GO_MOD_VERSION={go_mod}"]
     if d:

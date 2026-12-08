@@ -14,6 +14,7 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"fmt"
+	"io"
 	"net"
 	"net/http"
 	"os"
@@ -118,7 +119,7 @@ func parseIDs(s string) []tls.CurveID {
 
 func main() {
 	if len(os.Args) < 3 {
-		fmt.Fprintln(os.Stderr, "usage: pqprobe server <addr> <cert> <key> | pqprobe client <host:port> [ids]")
+		fmt.Fprintln(os.Stderr, "usage: pqprobe server <addr> <cert> <key> | pqprobe client <host:port> [ids] | pqprobe relay <addr> <upstream host:port>")
 		os.Exit(2)
 	}
 	switch os.Args[1] {
@@ -130,6 +131,44 @@ func main() {
 			ids = os.Args[3]
 		}
 		client(os.Args[2], ids)
+	case "relay":
+		relay(os.Args[2], os.Args[3])
+	}
+}
+
+// relay forwards each connection unchanged to upstream (a real server under test) and, when the connection ends,
+// prints one JSON line with the bytes seen in both directions. It takes no part in TLS: the real client and the
+// real server negotiate with each other, and harness/wire.py reads what they chose.
+func relay(addr, upstream string) {
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+	fmt.Println("relaying", addr, "->", upstream)
+	for {
+		c, err := ln.Accept()
+		if err != nil {
+			continue
+		}
+		go func(c net.Conn) {
+			defer c.Close()
+			u, err := net.Dial("tcp", upstream)
+			if err != nil {
+				b, _ := json.Marshal(map[string]string{"from": c.RemoteAddr().String(), "error": err.Error()})
+				fmt.Println("RELAY " + string(b))
+				return
+			}
+			t := &tapConn{Conn: c} // reads = client to server, writes = server to client
+			done := make(chan struct{}, 2)
+			go func() { io.Copy(u, t); u.(*net.TCPConn).CloseWrite(); done <- struct{}{} }()
+			go func() { io.Copy(t, u); done <- struct{}{} }()
+			<-done
+			<-done
+			u.Close()
+			b, _ := json.Marshal(map[string]any{"from": c.RemoteAddr().String(), "wire": t.snapshot(true)})
+			fmt.Println("RELAY " + string(b))
+		}(c)
 	}
 }
 
