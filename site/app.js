@@ -14,7 +14,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": 
 // status -> [symbol text, css class, plain-language meaning]
 const SYM = {
   pq: ["✓ PQ", "pass", "Post-quantum key exchange with default settings, offered in the client's first message"],
-  pq_hrr: ["◐ PQ on retry", "partial", "Post-quantum only because our server asked again; a server that takes the first offer gets classical"],
+  pq_hrr: ["◐ PQ on retry", "partial", "Post-quantum after one extra round trip: the client offers it only when the server asks. Servers that ask (all 8 we test do) get post-quantum; a server that takes the first offer would get classical"],
   classical: ["✗ classical", "fail", "Connects, but with classical key exchange: not quantum-safe, and nothing warns you"],
   yes: ["✓ works", "pass", "Negotiated exactly the requested post-quantum group"],
   fallback: ["⚠ fallback", "fb", "Asked for a post-quantum group, silently connected with a classical one"],
@@ -122,7 +122,7 @@ function renderShell() {
       <li><b>Two independent readings of every handshake.</b> The TLS library on our side reports the negotiated group, and a separate parser reads it again from the raw bytes that crossed the network. If they disagree, the result is not published.</li>
       <li><b>Known answers every night.</b> A set of control tests has known results (for example, Ubuntu 22.04 must be classical and Go 1.27 must do ML-KEM-1024). If any control comes out different, the whole night is frozen: nothing is published, and we are alerted.</li>
       <li><b>“Fallback” must be proven.</b> For each runtime, one test must show that our way of requesting a group actually works. If it doesn't, that runtime's fallback results are shown as “not tested”, because the fault could be ours.</li>
-      <li><b>“Post-quantum by default” means first offer.</b> ✓ PQ requires the client to offer post-quantum in its very first message, so it works with servers that take the first offer, not only with servers that insist.</li>
+      <li><b>“Post-quantum by default” means first offer.</b> ✓ PQ requires the client to offer post-quantum in its very first message. A client that offers it only when the server asks is shown as ◐ PQ on retry: it costs one extra round trip, and it depends on the server asking. On 8 December we checked this finding with Wireshark and against all 8 server images here: Wireshark read the same bytes, and every one of those servers asks, so the connection still ends up post-quantum.</li>
     </ul>
     <p class="muted" id="checksnow"></p>
     <h3 id="made">How this was made</h3>

@@ -42,7 +42,7 @@ TIMEOUT = 600
 
 STATUSES = {
     "pq": "Post-quantum key exchange negotiated, offered in the client's first message",
-    "pq_hrr": "Post-quantum only because our server asked again; a server that takes the client's first offer gets classical",
+    "pq_hrr": "Post-quantum after one extra round trip: the client offers it only when the server asks for it",
     "classical": "Connected, but with classical (not post-quantum) key exchange",
     "yes": "Negotiated exactly the requested group",
     "fallback": "Asked for a post-quantum group, silently got a different one",

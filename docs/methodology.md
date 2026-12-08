@@ -53,8 +53,11 @@ the server may have refused the setting or not started).
    library reported; otherwise the test is a setup error, never a result.
 2. **"Post-quantum by default" means the first offer.** ✓ PQ requires a post-quantum key share in the client's
    *first* ClientHello. Our reference server prefers post-quantum and asks again (HelloRetryRequest) if it isn't
-   offered first; a client that gets post-quantum only that way is shown as "◐ PQ on retry", because servers that
-   take the client's first offer would get classical.
+   offered first; a client that gets post-quantum only that way is shown as "◐ PQ on retry": it costs one extra
+   round trip, and it depends on the server asking. Checked on 2026-12-08 (`harness/confirm_first_offer.py`): the
+   Chainguard images that show this were captured with tcpdump and read with Wireshark (same result as `wire.py`),
+   and against all 8 server images here (default configs) every server asked again and the connection ended up
+   post-quantum. A server that takes the client's first offer would get classical.
 3. **Known-answer controls.** `controls` in `harness/tests.json` lists tests with certain answers (from vendor
    documentation and hand-run checks), e.g. Ubuntu 22.04 must be classical, Go 1.27 must do pure ML-KEM-1024. If any
    control comes out different, the run stops before publishing: the previous results stay online, the history is

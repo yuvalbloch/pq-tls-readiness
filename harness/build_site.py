@@ -62,8 +62,9 @@ def answer(i):
     if not d:
         return "Not tested yet."
     if d["status"] == "pq_hrr":
-        return (f"<b>Only partly.</b> {img} negotiates <code>{e(d['group'])}</code> with our server, but only after the server asked "
-                "again: its first message offers only classical key exchange, so a server that takes the first offer gets classical.")
+        return (f"<b>Yes, after one extra round trip.</b> {img} negotiates <code>{e(d['group'])}</code>, but its first message offers "
+                "only classical key exchange; it sends a post-quantum key share only when the server asks for one. All 8 server "
+                "images we test ask, so they end up post-quantum; a server that takes the first offer would get classical.")
     if d["status"] == "pq":
         who = "negotiates" if i["kind"] == "client" else "picks"
         return f"<b>Yes.</b> With default settings, {img} {who} <code>{e(d['group'])}</code>, a post-quantum hybrid key exchange."
