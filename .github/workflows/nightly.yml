@@ -91,12 +91,15 @@ jobs:
             commit -q -m "Results $(date -u +%F)"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:results
 
+      # A partial manual run ("only") is for debugging: it never replaces the published site.
       - uses: actions/upload-pages-artifact@v5
+        if: ${{ !inputs.only }}
         with:
           path: _site
 
       # GitHub sometimes can't see the just-uploaded site for a few seconds, so a failed deploy is retried once.
       - id: deploy
+        if: ${{ !inputs.only }}
         uses: actions/deploy-pages@v5
         continue-on-error: true
       - name: Wait before retrying the site deploy

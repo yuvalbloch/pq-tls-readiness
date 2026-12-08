@@ -189,7 +189,8 @@ function legend(el, keys) {
 
 function badge(r) {
   if (!r) return `<span class="s wide none">${SYM.none[0]}</span>`;
-  const [t, c, title] = SYM[r.status] || SYM.none;
+  let [t, c, title] = SYM[r.status] || SYM.none;
+  if (r.status === "no" && r.variant.endsWith("_cfg")) [t, title] = ["– line failed", "This config line did not give the group: the server refused the setting or did not start. See the log."];
   const g = r.group && (r.status === "pq" || r.status === "classical" || r.status === "fallback") ? `<br><span class="since">${esc(r.group)}</span>` : "";
   return `<span class="s wide ${c}" tabindex="0" role="button" data-id="${esc(r.id)}" title="${esc(title)}">${t}</span>${g}`;
 }

@@ -41,6 +41,8 @@ def badge(r):
     if not r:
         return '<span class="s wide none">·</span>'
     t, c = SYM.get(r["status"], ("?", "infra"))
+    if r["status"] == "no" and r["variant"].endswith("_cfg"):
+        t = "– line failed"
     return f'<span class="s wide {c}">{t}</span>'
 
 

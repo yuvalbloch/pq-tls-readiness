@@ -37,11 +37,38 @@
 | P-384 + ML-KEM-1024 hybrid | the runtime's setting above | `SecP384r1MLKEM1024` |
 | Pure ML-KEM-1024 (CNSA 2.0) | the runtime's setting above | `MLKEM1024` |
 
+## Server images: one config line
+
+Each server image is also started three more times with **one line** added to its config (from
+`server_settings` in `harness/tests.json`, e.g. nginx `ssl_ecdh_curve SecP384r1MLKEM1024;`): turn post-quantum on,
+set the CNSA hybrid, set pure ML-KEM-1024. The reference client then offers the wanted group. A line is shown as
+a recommendation only if that handshake succeeded; otherwise the cell says the line did not work (log attached:
+the server may have refused the setting or not started).
+
+## How results are verified
+
+1. **Two independent readings of each handshake.** `pqprobe` records the raw bytes that crossed the socket in both
+   directions (the first 12 KB). `harness/wire.py`, a separate parser that does not use any TLS library, reads the
+   ClientHello, HelloRetryRequest and ServerHello from those bytes. The group it reads must equal the group Go's TLS
+   library reported; otherwise the test is a setup error, never a result.
+2. **"Post-quantum by default" means the first offer.** ✓ PQ requires a post-quantum key share in the client's
+   *first* ClientHello. Our reference server prefers post-quantum and asks again (HelloRetryRequest) if it isn't
+   offered first; a client that gets post-quantum only that way is shown as "◐ PQ on retry", because servers that
+   take the client's first offer would get classical.
+3. **Known-answer controls.** `controls` in `harness/tests.json` lists tests with certain answers (from vendor
+   documentation and hand-run checks), e.g. Ubuntu 22.04 must be classical, Go 1.27 must do pure ML-KEM-1024. If any
+   control comes out different, the run stops before publishing: the previous results stay online, the history is
+   not changed, and the owner is alerted.
+4. **"Fallback" must be provable.** `setting_checks` names, per runtime, one test that must succeed with the
+   runtime's group setting (e.g. .NET on Ubuntu 26.04 asking for ML-KEM-1024 through `OPENSSL_CONF`). If that check
+   fails, the runtime's "fallback" results are shown as "not tested", because the fault could be our method.
+
 ## Statuses (set only by `classify()` in `harness/run.py`)
 
 | Status | Meaning |
 |---|---|
-| `pq` | default settings: a post-quantum group was negotiated |
+| `pq` | default settings: a post-quantum group was negotiated, offered in the client's first message |
+| `pq_hrr` | default settings: post-quantum only after our server asked again (HelloRetryRequest) |
 | `classical` | default settings: connected with a classical group |
 | `error` | default settings: could not connect |
 | `yes` | asked for a group and got exactly it |
@@ -61,9 +88,11 @@ They run every night like the tables. A trap "still happens" when the status is 
 - Certificates: test certificates are throwaway ECDSA P-256, and certificate checking is off in the test clients.
   ML-DSA certificates are not tested yet.
 - The rest of the CNSA 2.0 profile (AES-256 only, TLS 1.3 only).
-- Behaviour against servers other than the reference server; HelloRetryRequest and split ClientHello edge cases.
-- The reference server prefers post-quantum groups. A server that accepts the client's first key share without
-  asking for a post-quantum one may negotiate classical even with a client that is shown as ✓ here.
+- How each client behaves against servers other than the reference server. The first-offer rule above covers the
+  most important difference (servers that don't ask again); the ClientHello size is recorded but middleboxes that
+  break large ClientHellos are not simulated.
+- An application's own TLS library or settings: the tests use the image's default runtime TLS client. An app that
+  uses another library (e.g. OkHttp or Netty in Java) or sets its own groups can behave differently.
 
 ## Schedule
 
