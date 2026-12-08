@@ -1,0 +1,50 @@
+name: Post-quantum TLS check
+description: Tests with a real TLS handshake whether a Docker image uses post-quantum key exchange (ML-KEM) by default and can do the CNSA 2.0 groups.
+author: yuvalbloch
+branding:
+  icon: lock
+  color: green
+
+inputs:
+  image:
+    description: The Docker image to test, e.g. my-org/my-service:latest (build it earlier in the job, or use a registry image).
+    required: true
+  runtime:
+    description: "Which runtime in the image makes the connection: auto, python, java, node, go, ruby, php, dotnet, curl, or python-direct / java-direct / node-direct for images without a shell."
+    required: false
+    default: auto
+  require:
+    description: "What the step requires to pass: none (report only), pq (post-quantum by default), cnsa-hybrid (SecP384r1MLKEM1024 or pure ML-KEM-1024 works when asked), cnsa (pure ML-KEM-1024 works when asked)."
+    required: false
+    default: none
+  badge-path:
+    description: Optional file path to write a badge SVG of the default-settings result.
+    required: false
+    default: ""
+
+outputs:
+  default-status:
+    description: "Default settings: pq, pq_hrr (post-quantum after one extra round trip), classical or error."
+    value: ${{ steps.check.outputs.default-status }}
+  default-group:
+    description: The key-exchange group negotiated with default settings, e.g. X25519MLKEM768.
+    value: ${{ steps.check.outputs.default-group }}
+  cnsa-hybrid:
+    description: "SecP384r1MLKEM1024 when asked: yes, no, fallback or untested."
+    value: ${{ steps.check.outputs.cnsa-hybrid }}
+  cnsa-pure:
+    description: "Pure MLKEM1024 when asked: yes, no, fallback or untested."
+    value: ${{ steps.check.outputs.cnsa-pure }}
+
+runs:
+  using: composite
+  steps:
+    - id: check
+      shell: bash
+      env:
+        IMAGE: ${{ inputs.image }}
+        RUNTIME: ${{ inputs.runtime }}
+        REQUIRE: ${{ inputs.require }}
+        BADGE_PATH: ${{ inputs.badge-path }}
+        WORK: ${{ runner.temp }}/pqcheck
+      run: python3 "$GITHUB_ACTION_PATH/harness/check_image.py"

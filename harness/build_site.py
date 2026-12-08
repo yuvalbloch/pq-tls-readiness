@@ -9,7 +9,7 @@
 This file never sets a status. It only displays what harness/run.py recorded. The one-line answers and the
 "what to use instead" suggestions are labels from fixed rules over those statuses.
 """
-import argparse, datetime, html, json, re, shutil
+import argparse, datetime, html, json, re, shutil, sys
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -31,6 +31,8 @@ HOW = {
     "ruby": "<code>OpenSSL::SSL::SSLContext#groups = \"{}\"</code>", "php": "<code>CURLOPT_SSL_EC_CURVES = \"{}\"</code>",
 }
 e = html.escape
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import badge as B
 
 
 def slug(s):
@@ -134,6 +136,10 @@ def page(i, imgs, data, url):
         res = e(r.get("group") or r.get("error") or "")
         cells += (f'<tr><td>{e(VLABEL[v])}</td><td>{badge(r)}</td><td><code>{res}</code></td><td style="white-space:normal">{how}</td>'
                   f'<td><a href="../../logs/{e(r["log"])}">log</a></td></tr>')
+    badge_imgs = f'<img src="../../badges/{s}.svg" alt="badge">' + (f' <img src="../../badges/{s}-cnsa.svg" alt="CNSA badge">' if i["kind"] == "client" else "")
+    snippet = f"[![PQ TLS key exchange]({url}badges/{s}.svg)]({url}images/{s}/)"
+    if i["kind"] == "client":
+        snippet += f"\n[![CNSA 2.0 ML-KEM-1024]({url}badges/{s}-cnsa.svg)]({url}images/{s}/)"
     kind = "client: it makes an HTTPS request to our reference server" if i["kind"] == "client" else \
         "server: our reference client connects to it, with the server's TLS settings left at their defaults"
     return f"""<!doctype html>
@@ -163,6 +169,12 @@ def page(i, imgs, data, url):
 {f'<b>Client offered</b><span>{", ".join(f"<code>{e(g)}</code>" for g in (d.get("offered") or []))}</span>' if d and d.get("offered") else ''}
 </div>
 {alternatives(i, imgs)}
+<h2>Show this result in your README</h2>
+<p>{badge_imgs}</p>
+<pre style="white-space:pre-wrap;word-break:break-all;font-size:12.5px">{e(snippet)}</pre>
+<p class="muted">The badge updates every night. It states what was measured and when, for this base image with default settings, not for your application.
+It turns green only after the same post-quantum result on {B.STABLE_RUNS} nightly runs in a row; until then it says “confirming”. To test your own image in your CI, use the
+<a href="{REPO}#github-action">GitHub Action</a>.</p>
 <h2>History</h2>
 <p class="muted">A new line appears only when a result, the negotiated group or the runtime version changes (for example when the tag moves to a new build).</p>
 <div class="tablewrap"><table><thead><tr><th>Date</th><th>Test</th><th>Result</th><th>Group</th><th>Runtime / TLS library</th></tr></thead><tbody>{history_html(i)}</tbody></table></div>
@@ -180,7 +192,8 @@ Something wrong? <a href="{REPO}/issues/new?title={e(i['image'])}">Open an issue
 def feed(data, url):
     items = []
     for n in reversed(data.get("news") or []):
-        t = f"{n['image']}: {VLABEL.get(n['variant'], n['variant'])} changed from {n['from']} to {n['to']}"
+        t = (f"{n['image']}: {VLABEL.get(n['variant'], n['variant'])} changed from {SYM.get(n['from'], (n['from'],))[0]} "
+             f"to {SYM.get(n['to'], (n['to'],))[0]}")
         link = f"{url}images/{slug(n['image'])}/"
         d = datetime.datetime.fromisoformat(n["date"]).replace(tzinfo=datetime.timezone.utc)
         items.append(f"<item><title>{e(t)}</title><link>{link}</link><guid isPermaLink=\"false\">{e(n['id'])}-{e(n['date'])}</guid>"
@@ -237,10 +250,16 @@ def main():
     shutil.copytree(build / "logs", out / "logs")
     data = json.loads((build / "data" / "results.json").read_text(encoding="utf-8"))
     imgs = images(data["rows"])
+    (out / "badges").mkdir(exist_ok=True)
+    runs = data.get("runs") or []
     for i in imgs:
         d = out / "images" / slug(i["image"])
         d.mkdir(parents=True, exist_ok=True)
         (d / "index.html").write_text(page(i, imgs, data, url), encoding="utf-8")
+        (out / "badges" / f"{slug(i['image'])}.svg").write_text(B.svg(*B.default_badge(i["v"].get("default"), runs, data["generated"])), encoding="utf-8")
+        if i["kind"] == "client":
+            (out / "badges" / f"{slug(i['image'])}-cnsa.svg").write_text(
+                B.svg(*B.cnsa_badge(i["v"].get("hybrid1024"), i["v"].get("mlkem1024"), runs, data["generated"])), encoding="utf-8")
     (out / "feed.xml").write_text(feed(data, url), encoding="utf-8")
     urls = [url] + [f"{url}images/{slug(i['image'])}/" for i in imgs]
     (out / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'

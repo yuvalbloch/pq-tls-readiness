@@ -1,0 +1,45 @@
+name: Action self-test
+
+# Runs the Action (action.yml in this repository) on images with known answers, so a change to the Action
+# can't ship unnoticed. Runs on every change to the Action's files and by hand.
+on:
+  workflow_dispatch:
+  push:
+    paths: ["action.yml", "harness/check_image.py", "harness/run.py", "harness/wire.py", "harness/clients/**", "harness/probe/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  selftest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {image: "python:3.14-slim", require: "cnsa", expect_default: "pq", expect_outcome: "success"}
+          - {image: "python:3.12-slim-bookworm", require: "pq", expect_default: "classical", expect_outcome: "failure"}
+          - {image: "eclipse-temurin:25-jre", require: "cnsa-hybrid", expect_default: "pq", expect_outcome: "success"}
+          - {image: "eclipse-temurin:25-jre", require: "cnsa", expect_default: "pq", expect_outcome: "failure"}
+          - {image: "gcr.io/distroless/python3-debian13", runtime: "python-direct", require: "pq", expect_default: "pq", expect_outcome: "success"}
+    name: ${{ matrix.image }} require=${{ matrix.require }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: pq
+        uses: ./
+        continue-on-error: true
+        with:
+          image: ${{ matrix.image }}
+          runtime: ${{ matrix.runtime || 'auto' }}
+          require: ${{ matrix.require }}
+          badge-path: badge/pq.svg
+      - name: Check the Action gave the known answer
+        env:
+          GOT_DEFAULT: ${{ steps.pq.outputs.default-status }}
+          GOT_OUTCOME: ${{ steps.pq.outcome }}
+        run: |
+          echo "default-status=$GOT_DEFAULT outcome=$GOT_OUTCOME"
+          test "$GOT_DEFAULT" = "${{ matrix.expect_default }}"
+          test "$GOT_OUTCOME" = "${{ matrix.expect_outcome }}"
+          test -s badge/pq.svg

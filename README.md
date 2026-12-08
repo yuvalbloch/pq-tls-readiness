@@ -8,12 +8,35 @@ A table, re-run every night, of whether popular official Docker images negotiate
 
 **Site:** https://yuvalbloch.github.io/pq-tls-readiness/
 
-Images covered (about 80): Python, Eclipse Temurin (Java), Node.js, Go, Ruby, PHP and .NET, including the short tags
+Images covered (about 90): Python, Eclipse Temurin (Java), Node.js, Go, Ruby, PHP and .NET, including the short tags
 people actually write (`python:3.12`, `node:22`, `eclipse-temurin:21`), Google distroless and Chainguard images; Debian,
-Ubuntu, Alpine, Red Hat UBI, Rocky, Alma, Amazon Linux, Fedora and Wolfi with curl; nginx, HAProxy and Caddy as servers.
+Ubuntu, Alpine, Red Hat UBI, Rocky, Alma, Amazon Linux, Fedora and Wolfi with curl; nginx, Apache httpd, HAProxy, Caddy, Traefik and Envoy as servers, with the one config line that turns post-quantum or CNSA 2.0 on.
 Plus a "Traps" list: common ways post-quantum gets lost without an error, re-tested every night.
 
 Every image has its own page with history, e.g. `images/python-3-12-slim/`. Changes are in `feed.xml` (RSS).
+
+## GitHub Action
+
+Run the same test on **your own** image in CI:
+
+```yaml
+- uses: yuvalbloch/pq-tls-readiness@v1
+  with:
+    image: my-org/my-service:latest   # the image you just built
+    require: pq                       # none | pq | cnsa-hybrid | cnsa
+    # runtime: auto                   # python, java, node, go, ruby, php, dotnet, curl, python-direct, java-direct, node-direct
+    # badge-path: badges/pq.svg       # optional: write a badge of the result
+```
+
+The step makes a real TLS handshake from inside the image with its own runtime, reads the negotiated group twice
+(TLS library and raw handshake bytes), and runs two known-answer controls first; if a control fails it reports a setup
+problem, never a result. It fails only according to `require`. Outputs: `default-status` (`pq`, `pq_hrr`,
+`classical`, `error`), `default-group`, `cnsa-hybrid`, `cnsa-pure`. It tests the image's default runtime TLS client,
+not your application's own TLS settings.
+
+**Badges:** every image page has a README badge that states the measured group and the date. It turns green only after
+the same post-quantum result on 3 nightly runs in a row ("confirming" until then); a CNSA badge that works only with
+the hybrid is yellow.
 
 ## How it works
 

@@ -63,6 +63,7 @@ function renderShell() {
       <button data-tab="servers">Server images</button>
       <button data-tab="traps">Traps</button>
       <button data-tab="check">Check your Dockerfile</button>
+      <button data-tab="ci">Test your own image</button>
       <button data-tab="about">How we test</button>
     </nav>
   </div>
@@ -96,6 +97,25 @@ function renderShell() {
     <textarea id="dock" spellcheck="false" placeholder="FROM python:3.12-slim-bookworm&#10;...&#10;image: eclipse-temurin:21-jre"></textarea>
     <div class="row"><button class="btn primary" id="dockgo">Check</button><button class="btn" id="dockex">Try an example</button></div>
     <div id="dockout"></div>
+  </section>
+  <section id="tab-ci" class="tab prose">
+    <h2>Test your own image in CI</h2>
+    <p>The same test as the table, run on <b>your</b> image in your own GitHub Actions workflow. Add a step after you build the image:</p>
+<pre class="card" style="white-space:pre;overflow-x:auto;font-size:13px">- uses: yuvalbloch/pq-tls-readiness@v1
+  with:
+    image: my-org/my-service:latest   # the image you just built
+    require: pq                       # none | pq | cnsa-hybrid | cnsa
+    # runtime: auto                   # or python, java, node, go, ruby, php, dotnet, curl, python-direct, …</pre>
+    <ul>
+      <li><b>What it checks:</b> the image's own runtime makes a real TLS handshake with our reference server, three times: default settings, the CNSA 2.0 hybrid, and pure ML-KEM-1024.</li>
+      <li><b>When it fails:</b> only according to <code>require</code>. With <code>require: pq</code> the step fails if the image is not post-quantum by default, for example after someone changes the base image.</li>
+      <li><b>How it stays honest:</b> every group is read twice (TLS library and raw handshake bytes), and two known-answer controls must pass first. If they don't, the step reports a setup problem instead of a result.</li>
+      <li><b>What it doesn't check:</b> your application's own TLS library or settings. It tests what the image's runtime does by default.</li>
+    </ul>
+    <h3>Badges</h3>
+    <p>Every image page in the table has a README badge, e.g. <img src="${BASE}badges/python-3-14-slim.svg" alt="badge" style="vertical-align:middle">. A badge states what was measured and when, never “quantum-safe”.
+      It turns green only after the same post-quantum result on 3 nightly runs in a row; until then it says “confirming”. A CNSA badge that works only with the hybrid is yellow: strict CNSA 2.0 means pure ML-KEM-1024.
+      The Action can also write a badge for your own image (<code>badge-path:</code>).</p>
   </section>
   <section id="tab-about" class="tab prose">
     <h2>How we test</h2>
@@ -263,7 +283,8 @@ function renderNews() {
   if (!n.length) return;
   const el = $("#news");
   el.hidden = false;
-  const li = x => `<li>${esc(x.date)}: <code>${esc(x.image)}</code>, ${esc(VLABEL[x.variant] || x.variant)}: ${esc(x.from)} → <b>${esc(x.to)}</b></li>`;
+  const lab = s => (SYM[s] || [s])[0];
+  const li = x => `<li>${esc(x.date)}: <code>${esc(x.image)}</code>, ${esc(VLABEL[x.variant] || x.variant)}: ${esc(lab(x.from))} → <b>${esc(lab(x.to))}</b></li>`;
   el.innerHTML = `<b>What changed</b><ul>${n.slice(0, 5).map(li).join("")}</ul>` +
     (n.length > 5 ? `<details><summary>${n.length - 5} earlier changes</summary><ul>${n.slice(5).map(li).join("")}</ul></details>` : "");
 }

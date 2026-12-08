@@ -84,7 +84,7 @@ jobs:
         if: ${{ !inputs.only }}
         run: |
           mkdir -p /tmp/res && cd /tmp/res && git init -q -b results
-          cp "$GITHUB_WORKSPACE"/state/history.json "$GITHUB_WORKSPACE"/state/news.json .
+          cp "$GITHUB_WORKSPACE"/state/history.json "$GITHUB_WORKSPACE"/state/news.json "$GITHUB_WORKSPACE"/state/runs.json .
           cp "$GITHUB_WORKSPACE"/build/data/results.json .
           git add -A
           git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \

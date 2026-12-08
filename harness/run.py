@@ -136,7 +136,8 @@ def pull(image):
     return p.stdout.strip().split("@")[-1] if p.returncode == 0 else None
 
 
-def prepare(work):
+def prepare(work, need=None):
+    """need: runtimes whose helper must be built (None = all). Used by the GitHub Action to skip slow builds."""
     work.mkdir(parents=True, exist_ok=True)
     certs = work / "certs"
     certs.mkdir(exist_ok=True)
@@ -155,14 +156,16 @@ def prepare(work):
     sh(["docker", "run", "--rm", "-v", f"{HERE / 'probe'}:/src:ro", "-v", f"{work}:/work", "-w", "/src",
         "-e", "CGO_ENABLED=0", "-e", "GOFLAGS=-buildvcs=false", "-e", "GOCACHE=/tmp/gocache",
         PROBE_GO, "go", "build", "-o", "/work/pqprobe", "."], check=True)
-    pull(JAVA_BUILD)
-    sh(["docker", "run", "--rm", "-v", f"{HERE / 'clients'}:/h:ro", "-v", f"{work}:/work", JAVA_BUILD,
-        "javac", "--release", "17", "-d", "/work/java", "/h/Sock.java"], check=True)
-    # .NET client: built once for net8.0 (RollForward=Major runs it on every newer runtime).
-    pull(DOTNET_BUILD)
-    sh(["docker", "run", "--rm", "-v", f"{HERE / 'clients' / 'dotnet'}:/src:ro", "-v", f"{work}:/work",
-        "-e", "DOTNET_CLI_TELEMETRY_OPTOUT=1", "-e", "DOTNET_NOLOGO=1", DOTNET_BUILD, "sh", "-c",
-        "cp -r /src /tmp/b && cd /tmp/b && dotnet publish -c Release -o /work/dotnet --nologo -v q"], check=True)
+    if need is None or need & {"java", "java-direct"}:
+        pull(JAVA_BUILD)
+        sh(["docker", "run", "--rm", "-v", f"{HERE / 'clients'}:/h:ro", "-v", f"{work}:/work", JAVA_BUILD,
+            "javac", "--release", "17", "-d", "/work/java", "/h/Sock.java"], check=True)
+    if need is None or "dotnet" in need:
+        # .NET client: built once for net8.0 (RollForward=Major runs it on every newer runtime).
+        pull(DOTNET_BUILD)
+        sh(["docker", "run", "--rm", "-v", f"{HERE / 'clients' / 'dotnet'}:/src:ro", "-v", f"{work}:/work",
+            "-e", "DOTNET_CLI_TELEMETRY_OPTOUT=1", "-e", "DOTNET_NOLOGO=1", DOTNET_BUILD, "sh", "-c",
+            "cp -r /src /tmp/b && cd /tmp/b && dotnet publish -c Release -o /work/dotnet --nologo -v q"], check=True)
     # OpenSSL config files for images without a shell (distroless): one per group setting.
     conf = work / "conf"
     conf.mkdir(exist_ok=True)
@@ -411,8 +414,8 @@ def merge_history(history, rows, today):
     return news
 
 
-def export(out, rows, spec, news_all, today, probe_version, run_url, checks=None):
-    data = {
+def export(out, rows, spec, news_all, today, probe_version, run_url, checks=None, runs=None):
+    data = {"runs": (runs or [])[-60:],
         "generated": today, "run_url": run_url, "reference": f"pqprobe built with {probe_version}", "checks": checks or {},
         "statuses": STATUSES,
         "variants": {k: {"label": v["label"], "wanted": v["wanted"]} for k, v in spec["variants"].items()},
@@ -461,8 +464,14 @@ def main():
     news_all = json.loads(news_file.read_text()) if news_file.exists() else []
     news_all += merge_history(history, rows, today)
     hist_file.write_text(json.dumps(history, indent=1))
+    # Dates of complete, verified runs (controls passed). Badges count them to require several stable nights.
+    runs_file = state / "runs.json"
+    runs = json.loads(runs_file.read_text()) if runs_file.exists() else []
+    if not a.only and today not in runs:
+        runs.append(today)
+    runs_file.write_text(json.dumps(runs))
     news_file.write_text(json.dumps(news_all, indent=1))
-    export(out, rows, spec, news_all, today, probe_version, a.run_url, checks)
+    export(out, rows, spec, news_all, today, probe_version, a.run_url, checks, runs)
     bad = sum(r["status"] == "infra_error" for r in rows)
     print(f"{len(rows)} tests, {bad} infra errors")
     sys.exit(1 if rows and bad > len(rows) / 4 else 0)
