@@ -1,5 +1,5 @@
 name: Post-quantum TLS check
-description: Tests with a real TLS handshake whether a Docker image uses post-quantum key exchange (ML-KEM) by default and can do the CNSA 2.0 groups.
+description: Checks with a real TLS handshake whether a Docker image uses post-quantum key exchange (ML-KEM) and the CNSA 2.0 groups.
 author: yuvalbloch
 branding:
   icon: lock
