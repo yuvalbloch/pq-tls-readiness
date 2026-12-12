@@ -1,0 +1,3942 @@
+{
+ "client-python-3-12-slim-bookworm-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Python 3.12.16 | OpenSSL 3.0.22 25 Aug 2026",
+   "digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+  }
+ ],
+ "client-python-3-12-slim-bookworm-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Python 3.12.16 | OpenSSL 3.0.22 25 Aug 2026",
+   "digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+  }
+ ],
+ "client-python-3-12-slim-bookworm-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Python 3.12.16 | OpenSSL 3.0.22 25 Aug 2026",
+   "digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+  }
+ ],
+ "client-python-3-13-slim-bookworm-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Python 3.13.18 | OpenSSL 3.0.22 25 Aug 2026",
+   "digest": "sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3"
+  }
+ ],
+ "client-python-3-13-slim-bookworm-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Python 3.13.18 | OpenSSL 3.0.22 25 Aug 2026",
+   "digest": "sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3"
+  }
+ ],
+ "client-python-3-13-slim-bookworm-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Python 3.13.18 | OpenSSL 3.0.22 25 Aug 2026",
+   "digest": "sha256:f0fa218d5b06f9b9235024fa061cde2cb141f726de52134471053d2d9b5324a3"
+  }
+ ],
+ "client-python-3-13-slim-trixie-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  }
+ ],
+ "client-python-3-13-slim-trixie-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  }
+ ],
+ "client-python-3-13-slim-trixie-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  }
+ ],
+ "client-python-3-14-slim-trixie-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c"
+  }
+ ],
+ "client-python-3-14-slim-trixie-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c"
+  }
+ ],
+ "client-python-3-14-slim-trixie-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c"
+  }
+ ],
+ "client-python-3-14-alpine-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.14.10 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:0d239dfb0c2f8baf78e6b8276b9eb43e9b43dd8619d634c72e3d17b63ef4bf14"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:4104eb5d3c499c3846858d408a9b73018ca9b718a484f54cf75c2c2da967c3a8"
+  }
+ ],
+ "client-python-3-14-alpine-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:0d239dfb0c2f8baf78e6b8276b9eb43e9b43dd8619d634c72e3d17b63ef4bf14"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:4104eb5d3c499c3846858d408a9b73018ca9b718a484f54cf75c2c2da967c3a8"
+  }
+ ],
+ "client-python-3-14-alpine-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:5862d971d1f0ae26b258cefa4e893556b1d3aba81bd2ff30888704ad378bab67"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:0d239dfb0c2f8baf78e6b8276b9eb43e9b43dd8619d634c72e3d17b63ef4bf14"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:4104eb5d3c499c3846858d408a9b73018ca9b718a484f54cf75c2c2da967c3a8"
+  }
+ ],
+ "client-python-3-15-slim-trixie-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.15.2 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.15.3 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:61aca6f3a67d6b3f77996c9fc0e370163fa6402857657f6de7f014ec681a66e9"
+  }
+ ],
+ "client-python-3-15-slim-trixie-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.15.2 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.15.3 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:61aca6f3a67d6b3f77996c9fc0e370163fa6402857657f6de7f014ec681a66e9"
+  }
+ ],
+ "client-python-3-15-slim-trixie-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.15.2 | OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.15.3 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:61aca6f3a67d6b3f77996c9fc0e370163fa6402857657f6de7f014ec681a66e9"
+  }
+ ],
+ "client-eclipse-temurin-17-jre-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Java 17.0.21.1+2 | Eclipse Adoptium",
+   "digest": "sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f"
+  }
+ ],
+ "client-eclipse-temurin-17-jre-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Java 17.0.21.1+2 | Eclipse Adoptium",
+   "digest": "sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f"
+  }
+ ],
+ "client-eclipse-temurin-17-jre-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Java 17.0.21.1+2 | Eclipse Adoptium",
+   "digest": "sha256:d5ba8a33c5ed157816c148ec3010926438430d197cd435324c9ef17fd86df75f"
+  }
+ ],
+ "client-eclipse-temurin-21-jre-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7"
+  }
+ ],
+ "client-eclipse-temurin-21-jre-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7"
+  }
+ ],
+ "client-eclipse-temurin-21-jre-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7"
+  }
+ ],
+ "client-eclipse-temurin-25-jre-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c"
+  }
+ ],
+ "client-eclipse-temurin-25-jre-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c"
+  }
+ ],
+ "client-eclipse-temurin-25-jre-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:9d77fb5aea608a432ba5d27f56955e785b8f7f2f646672f702d1c662d4de556c"
+  }
+ ],
+ "client-eclipse-temurin-25-jre-alpine-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89"
+  }
+ ],
+ "client-eclipse-temurin-25-jre-alpine-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89"
+  }
+ ],
+ "client-eclipse-temurin-25-jre-alpine-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:69c2a26e9894016e274c880fa542956d005b3755f84db765145185e87405bd89"
+  }
+ ],
+ "client-eclipse-temurin-27-jre-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Java 27.0.1.1+4 | Eclipse Adoptium",
+   "digest": "sha256:3c6bf5a5c6d9365435904811c1909a6e34a6a10e9244a77443eebc9291d4f0c7"
+  }
+ ],
+ "client-eclipse-temurin-27-jre-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Java 27.0.1.1+4 | Eclipse Adoptium",
+   "digest": "sha256:3c6bf5a5c6d9365435904811c1909a6e34a6a10e9244a77443eebc9291d4f0c7"
+  }
+ ],
+ "client-eclipse-temurin-27-jre-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Java 27.0.1.1+4 | Eclipse Adoptium",
+   "digest": "sha256:3c6bf5a5c6d9365435904811c1909a6e34a6a10e9244a77443eebc9291d4f0c7"
+  }
+ ],
+ "client-node-20-slim-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Node v20.20.2 | OpenSSL 3.0.19",
+   "digest": "sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+  }
+ ],
+ "client-node-20-slim-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Node v20.20.2 | OpenSSL 3.0.19",
+   "digest": "sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+  }
+ ],
+ "client-node-20-slim-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Node v20.20.2 | OpenSSL 3.0.19",
+   "digest": "sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+  }
+ ],
+ "client-node-22-slim-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "digest": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070"
+  }
+ ],
+ "client-node-22-slim-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "digest": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070"
+  }
+ ],
+ "client-node-22-slim-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "digest": "sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070"
+  }
+ ],
+ "client-node-24-slim-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "digest": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8"
+  }
+ ],
+ "client-node-24-slim-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "digest": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8"
+  }
+ ],
+ "client-node-24-slim-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "digest": "sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:115c0283a4266dd3efe6c0cd3841738842d8fd66fb8b4fd2eebbaee2ff7d27b8"
+  }
+ ],
+ "client-node-26-slim-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v26.14.0 | OpenSSL 3.5.9",
+   "digest": "sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v26.15.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818"
+  }
+ ],
+ "client-node-26-slim-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v26.14.0 | OpenSSL 3.5.9",
+   "digest": "sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v26.15.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818"
+  }
+ ],
+ "client-node-26-slim-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v26.14.0 | OpenSSL 3.5.9",
+   "digest": "sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v26.15.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818"
+  }
+ ],
+ "client-golang-1-24-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.24.13 | go.mod go 1.24.13",
+   "digest": "sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804"
+  }
+ ],
+ "client-golang-1-24-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "go1.24.13 | go.mod go 1.24.13",
+   "digest": "sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804"
+  }
+ ],
+ "client-golang-1-24-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "go1.24.13 | go.mod go 1.24.13",
+   "digest": "sha256:d2d2bc1c84f7e60d7d2438a3836ae7d0c847f4888464e7ec9ba3a1339a1ee804"
+  }
+ ],
+ "client-golang-1-25-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.25.14 | go.mod go 1.25.14",
+   "digest": "sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80"
+  }
+ ],
+ "client-golang-1-25-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "go1.25.14 | go.mod go 1.25.14",
+   "digest": "sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80"
+  }
+ ],
+ "client-golang-1-25-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "go1.25.14 | go.mod go 1.25.14",
+   "digest": "sha256:699337d620559a59b4a2bb298ad59611e535d2ee755a34cf2d2a98f37578dc80"
+  }
+ ],
+ "client-golang-1-26-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.26.11 | go.mod go 1.26.11",
+   "digest": "sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.26.12 | go.mod go 1.26.12",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:65d5c09dbab15c96ac2601955ba8041a92bebc1ccba60a5a4ddb92565566ce45"
+  }
+ ],
+ "client-golang-1-26-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.26.11 | go.mod go 1.26.11",
+   "digest": "sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.26.12 | go.mod go 1.26.12",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:65d5c09dbab15c96ac2601955ba8041a92bebc1ccba60a5a4ddb92565566ce45"
+  }
+ ],
+ "client-golang-1-26-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "go1.26.11 | go.mod go 1.26.11",
+   "digest": "sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "no",
+   "group": null,
+   "version": "go1.26.12 | go.mod go 1.26.12",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:65d5c09dbab15c96ac2601955ba8041a92bebc1ccba60a5a4ddb92565566ce45"
+  }
+ ],
+ "client-golang-1-27-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "digest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc"
+  }
+ ],
+ "client-golang-1-27-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "digest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc"
+  }
+ ],
+ "client-golang-1-27-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "digest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc"
+  }
+ ],
+ "client-debian-bookworm-slim-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.22 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13",
+   "digest": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"
+  }
+ ],
+ "client-debian-bookworm-slim-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.22 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13",
+   "digest": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"
+  }
+ ],
+ "client-debian-bookworm-slim-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 7.88.1 (x86_64-pc-linux-gnu) libcurl/7.88.1 OpenSSL/3.0.22 zlib/1.2.13 brotli/1.0.9 zstd/1.5.4 libidn2/2.3.3 libpsl/0.21.2 (+libidn2/2.3.3) libssh2/1.10.0 nghttp2/1.52.0 librtmp/2.3 OpenLDAP/2.5.13",
+   "digest": "sha256:e67eeead736ff7bbe258ef088bff683635c561b1fcfefad0806c1df4ab49ce0e"
+  }
+ ],
+ "client-debian-trixie-slim-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+  }
+ ],
+ "client-debian-trixie-slim-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+  }
+ ],
+ "client-debian-trixie-slim-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0"
+  }
+ ],
+ "client-ubuntu-22-04-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.9.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.20",
+   "digest": "sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb"
+  }
+ ],
+ "client-ubuntu-22-04-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.9.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.20",
+   "digest": "sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb"
+  }
+ ],
+ "client-ubuntu-22-04-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 7.81.0 (x86_64-pc-linux-gnu) libcurl/7.81.0 OpenSSL/3.0.2 zlib/1.2.11 brotli/1.0.9 zstd/1.4.8 libidn2/2.3.2 libpsl/0.21.0 (+libidn2/2.3.2) libssh/0.9.6/openssl/zlib nghttp2/1.43.0 librtmp/2.3 OpenLDAP/2.5.20",
+   "digest": "sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb"
+  }
+ ],
+ "client-ubuntu-24-04-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+  }
+ ],
+ "client-ubuntu-24-04-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+  }
+ ],
+ "client-ubuntu-24-04-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 8.5.0 (x86_64-pc-linux-gnu) libcurl/8.5.0 OpenSSL/3.0.13 zlib/1.3 brotli/1.1.0 zstd/1.5.5 libidn2/2.3.7 libpsl/0.21.2 (+libidn2/2.3.7) libssh/0.10.6/openssl/zlib nghttp2/1.59.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "digest": "sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391"
+  }
+ ],
+ "client-ubuntu-26-04-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  }
+ ],
+ "client-ubuntu-26-04-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  }
+ ],
+ "client-ubuntu-26-04-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  }
+ ],
+ "client-alpine-3-20-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 8.14.1 (x86_64-alpine-linux-musl) libcurl/8.14.1 OpenSSL/3.3.7 zlib/1.3.2 brotli/1.1.0 zstd/1.5.6 c-ares/1.33.1 libidn2/2.3.7 libpsl/0.21.5 nghttp2/1.62.1",
+   "digest": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"
+  }
+ ],
+ "client-alpine-3-20-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 8.14.1 (x86_64-alpine-linux-musl) libcurl/8.14.1 OpenSSL/3.3.7 zlib/1.3.2 brotli/1.1.0 zstd/1.5.6 c-ares/1.33.1 libidn2/2.3.7 libpsl/0.21.5 nghttp2/1.62.1",
+   "digest": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"
+  }
+ ],
+ "client-alpine-3-20-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "curl 8.14.1 (x86_64-alpine-linux-musl) libcurl/8.14.1 OpenSSL/3.3.7 zlib/1.3.2 brotli/1.1.0 zstd/1.5.6 c-ares/1.33.1 libidn2/2.3.7 libpsl/0.21.5 nghttp2/1.62.1",
+   "digest": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc"
+  }
+ ],
+ "client-alpine-3-22-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.14.1 (x86_64-alpine-linux-musl) libcurl/8.14.1 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.1.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.7 libpsl/0.21.5 nghttp2/1.69.0",
+   "digest": "sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"
+  }
+ ],
+ "client-alpine-3-22-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.14.1 (x86_64-alpine-linux-musl) libcurl/8.14.1 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.1.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.7 libpsl/0.21.5 nghttp2/1.69.0",
+   "digest": "sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"
+  }
+ ],
+ "client-alpine-3-22-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.14.1 (x86_64-alpine-linux-musl) libcurl/8.14.1 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.1.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.7 libpsl/0.21.5 nghttp2/1.69.0",
+   "digest": "sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"
+  }
+ ],
+ "client-alpine-3-23-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.23.0 (x86_64-alpine-linux-musl) libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.69.0",
+   "digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2"
+  }
+ ],
+ "client-alpine-3-23-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.23.0 (x86_64-alpine-linux-musl) libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.69.0",
+   "digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2"
+  }
+ ],
+ "client-alpine-3-23-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.23.0 (x86_64-alpine-linux-musl) libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.69.0",
+   "digest": "sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2"
+  }
+ ],
+ "client-redhat-ubi9-minimal-latest-default": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "digest": "sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.10 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "Red Hat Enterprise Linux 9.9 (Plow)",
+   "digest": "sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74"
+  }
+ ],
+ "client-redhat-ubi9-minimal-latest-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "digest": "sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.10 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "Red Hat Enterprise Linux 9.9 (Plow)",
+   "digest": "sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74"
+  }
+ ],
+ "client-redhat-ubi9-minimal-latest-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "digest": "sha256:8f9823218c47955ba8bb32eb9840a3c0ee5c95a026f301cc96d041afa9fec411"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-koji-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.10 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "Red Hat Enterprise Linux 9.9 (Plow)",
+   "digest": "sha256:969c614c9128a36df6652a1b2a4e8cd20f3bb8ee0e95b4a2942389d374e82d74"
+  }
+ ],
+ "client-redhat-ubi10-minimal-latest-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.12.1 (x86_64-koji-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "digest": "sha256:aebb7daff686a9f738ef94f0727a933de3280ecece334b0c235bbeffe8824332"
+  }
+ ],
+ "client-redhat-ubi10-minimal-latest-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.12.1 (x86_64-koji-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "digest": "sha256:aebb7daff686a9f738ef94f0727a933de3280ecece334b0c235bbeffe8824332"
+  }
+ ],
+ "client-redhat-ubi10-minimal-latest-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.12.1 (x86_64-koji-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "digest": "sha256:aebb7daff686a9f738ef94f0727a933de3280ecece334b0c235bbeffe8824332"
+  }
+ ],
+ "client-curlimages-curl-latest-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.23.0 (x86_64-pc-linux-musl) libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.70.0 mit-krb5/1.22.2",
+   "digest": "sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.24.0 (x86_64-pc-linux-musl) libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.71.0 mit-krb5/1.22.3",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c"
+  }
+ ],
+ "client-curlimages-curl-latest-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.23.0 (x86_64-pc-linux-musl) libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.70.0 mit-krb5/1.22.2",
+   "digest": "sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.24.0 (x86_64-pc-linux-musl) libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.71.0 mit-krb5/1.22.3",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c"
+  }
+ ],
+ "client-curlimages-curl-latest-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.23.0 (x86_64-pc-linux-musl) libcurl/8.23.0 OpenSSL/3.5.9 zlib/1.3.2 brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.70.0 mit-krb5/1.22.2",
+   "digest": "sha256:3fb7e13e5d179a845c97d78204f3f1064d1907037f26a3ebf91710571151fd93"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.24.0 (x86_64-pc-linux-musl) libcurl/8.24.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 libidn2/2.3.8 libpsl/0.21.5 libssh2/1.11.1 nghttp2/1.71.0 mit-krb5/1.22.3",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:7e4453d5b75226300a567e6b7b865d8c0da503d1550bbf5cd57849d69c8d9d4c"
+  }
+ ],
+ "server-nginx-stable-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "digest": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03"
+  }
+ ],
+ "server-nginx-stable-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "digest": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03"
+  }
+ ],
+ "server-nginx-stable-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "digest": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03"
+  }
+ ],
+ "server-nginx-mainline-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d"
+  }
+ ],
+ "server-nginx-mainline-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d"
+  }
+ ],
+ "server-nginx-mainline-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d"
+  }
+ ],
+ "server-nginx-stable-alpine-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849"
+  }
+ ],
+ "server-nginx-stable-alpine-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849"
+  }
+ ],
+ "server-nginx-stable-alpine-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026",
+   "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849"
+  }
+ ],
+ "server-haproxy-lts-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "HAProxy version 3.4.9-ab5581f 2026/11/26 - https://haproxy.org/",
+   "digest": "sha256:39bdd1c7c84c0ecdf74a3c72163195d2debbb6aeb0518059cb9bd88763fa38ac"
+  }
+ ],
+ "server-haproxy-lts-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "HAProxy version 3.4.9-ab5581f 2026/11/26 - https://haproxy.org/",
+   "digest": "sha256:39bdd1c7c84c0ecdf74a3c72163195d2debbb6aeb0518059cb9bd88763fa38ac"
+  }
+ ],
+ "server-haproxy-lts-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "HAProxy version 3.4.9-ab5581f 2026/11/26 - https://haproxy.org/",
+   "digest": "sha256:39bdd1c7c84c0ecdf74a3c72163195d2debbb6aeb0518059cb9bd88763fa38ac"
+  }
+ ],
+ "server-caddy-2-default": [
+  {
+   "date": "2026-12-06",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+   "digest": "sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b"
+  }
+ ],
+ "server-caddy-2-hybrid1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+   "digest": "sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b"
+  }
+ ],
+ "server-caddy-2-mlkem1024": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+   "digest": "sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b"
+  }
+ ],
+ "trap-go-old-gomod": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "go1.26.11 | go.mod go 1.23",
+   "digest": "sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "classical",
+   "group": "CurveP384",
+   "version": "go1.26.12 | go.mod go 1.23",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:65d5c09dbab15c96ac2601955ba8041a92bebc1ccba60a5a4ddb92565566ce45"
+  }
+ ],
+ "trap-go-curve-list": [
+  {
+   "date": "2026-12-06",
+   "status": "classical",
+   "group": "X25519",
+   "version": "go1.26.11 | go.mod go 1.26.11",
+   "digest": "sha256:dd1390438221f8eeb6ac8d2c298a22a55a7212a09d2e66bee100f6103e036d62"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "classical",
+   "group": "X25519",
+   "version": "go1.26.12 | go.mod go 1.26.12",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:65d5c09dbab15c96ac2601955ba8041a92bebc1ccba60a5a4ddb92565566ce45"
+  }
+ ],
+ "trap-jdk21-namedgroups": [
+  {
+   "date": "2026-12-06",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "digest": "sha256:6685f53f44eb3e4878625c6995e05384066e9d400df2eb18fcc7888740492ec7"
+  }
+ ],
+ "trap-py-bookworm-conf": [
+  {
+   "date": "2026-12-06",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Python 3.12.16 | OpenSSL 3.0.22 25 Aug 2026",
+   "digest": "sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64"
+  }
+ ],
+ "trap-node20-curve": [
+  {
+   "date": "2026-12-06",
+   "status": "no",
+   "group": null,
+   "version": "Node v20.20.2 | OpenSSL 3.0.19",
+   "digest": "sha256:2cf067cfed83d5ea958367df9f966191a942351a2df77d6f0193e162b5febfc0"
+  }
+ ],
+ "client-python-3-12-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.12.16 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba"
+  }
+ ],
+ "client-python-3-12-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.12.16 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba"
+  }
+ ],
+ "client-python-3-12-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.12.16 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:b6c8b3cdda79aab46623f5a2c4a2262cc0f01d430dd5aab7f704c6f39d4bb1ba"
+  }
+ ],
+ "client-python-3-12-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.12.16 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  }
+ ],
+ "client-python-3-12-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.12.16 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  }
+ ],
+ "client-python-3-12-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.12.16 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016"
+  }
+ ],
+ "client-python-3-13-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  }
+ ],
+ "client-python-3-13-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  }
+ ],
+ "client-python-3-13-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7"
+  }
+ ],
+ "client-python-3-13-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.13.18 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:3adff53436cfc02f82923c9e4b94bfb11f6c5a064b96592767b14bce4ad2c441"
+  }
+ ],
+ "client-python-3-13-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:3adff53436cfc02f82923c9e4b94bfb11f6c5a064b96592767b14bce4ad2c441"
+  }
+ ],
+ "client-python-3-13-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:9ef1a599f863231c3d91e941389bfdc4a2d6070557243d54df1a4e57015b960e"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.13.18 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:3adff53436cfc02f82923c9e4b94bfb11f6c5a064b96592767b14bce4ad2c441"
+  }
+ ],
+ "client-python-3-14-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c"
+  }
+ ],
+ "client-python-3-14-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c"
+  }
+ ],
+ "client-python-3-14-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.14.10 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:f57c4c23b985d95deea5bc5249e2f9c8a512b4cc9d5d3fd31900cbd2f5f0a604"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.14.11 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:899ff50f6b1ef40ab90e5e2007005f73a36ffc4d40bfcfc47f650a211447dc5c"
+  }
+ ],
+ "client-python-3-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.15.2 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.15.3 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:23b92fc7cbf33b4c8af16075a4e55372f088f24221056b86c3064e079246a100"
+  }
+ ],
+ "client-python-3-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.15.2 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.15.3 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:23b92fc7cbf33b4c8af16075a4e55372f088f24221056b86c3064e079246a100"
+  }
+ ],
+ "client-python-3-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.15.2 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:08a4c22c92b79ec821a7ad49768480039ee5b7accac3955228e75366e30abc8e"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.15.3 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:23b92fc7cbf33b4c8af16075a4e55372f088f24221056b86c3064e079246a100"
+  }
+ ],
+ "client-gcr-io-distroless-python3-debian12-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Python 3.11.2 | OpenSSL 3.0.19 27 Jan 2026",
+   "os": "Distroless",
+   "digest": "sha256:2fdb05402a2cf21cf78fdb3ba4c5db167241e9e498140f5bf689d7efb773731f"
+  }
+ ],
+ "client-gcr-io-distroless-python3-debian12-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Python 3.11.2 | OpenSSL 3.0.19 27 Jan 2026",
+   "os": "Distroless",
+   "digest": "sha256:2fdb05402a2cf21cf78fdb3ba4c5db167241e9e498140f5bf689d7efb773731f"
+  }
+ ],
+ "client-gcr-io-distroless-python3-debian12-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": "Python 3.11.2 | OpenSSL 3.0.19 27 Jan 2026",
+   "os": "Distroless",
+   "digest": "sha256:2fdb05402a2cf21cf78fdb3ba4c5db167241e9e498140f5bf689d7efb773731f"
+  }
+ ],
+ "client-gcr-io-distroless-python3-debian13-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.13.5 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Distroless",
+   "digest": "sha256:60f43344eca65b633376f99f3113aed332f18d2413c86338c0e5c05ae24a852b"
+  }
+ ],
+ "client-gcr-io-distroless-python3-debian13-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.13.5 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Distroless",
+   "digest": "sha256:60f43344eca65b633376f99f3113aed332f18d2413c86338c0e5c05ae24a852b"
+  }
+ ],
+ "client-gcr-io-distroless-python3-debian13-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.13.5 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Distroless",
+   "digest": "sha256:60f43344eca65b633376f99f3113aed332f18d2413c86338c0e5c05ae24a852b"
+  }
+ ],
+ "client-cgr-dev-chainguard-python-latest-dev-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.15.2 | OpenSSL 4.0.4 1 Dec 2026",
+   "os": "Wolfi",
+   "digest": "sha256:f986be537cd1915982904bb071821cc97b4dedf65e79bfad394c1c2d35dca159"
+  },
+  {
+   "date": "2026-12-07",
+   "status": "pq_hrr",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.15.2 | OpenSSL 4.0.4 1 Dec 2026",
+   "os": "Wolfi",
+   "digest": "sha256:f986be537cd1915982904bb071821cc97b4dedf65e79bfad394c1c2d35dca159"
+  },
+  {
+   "date": "2026-12-12",
+   "status": "pq_hrr",
+   "group": "X25519MLKEM768",
+   "version": "Python 3.15.3 | OpenSSL 4.0.4 1 Dec 2026",
+   "os": "Wolfi",
+   "digest": "sha256:31e048dfefad236c903030b3027879d53e8ebd8eea07fd0cf8dd259c680cf8bc"
+  }
+ ],
+ "client-cgr-dev-chainguard-python-latest-dev-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.15.2 | OpenSSL 4.0.4 1 Dec 2026",
+   "os": "Wolfi",
+   "digest": "sha256:f986be537cd1915982904bb071821cc97b4dedf65e79bfad394c1c2d35dca159"
+  },
+  {
+   "date": "2026-12-12",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Python 3.15.3 | OpenSSL 4.0.4 1 Dec 2026",
+   "os": "Wolfi",
+   "digest": "sha256:31e048dfefad236c903030b3027879d53e8ebd8eea07fd0cf8dd259c680cf8bc"
+  }
+ ],
+ "client-cgr-dev-chainguard-python-latest-dev-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.15.2 | OpenSSL 4.0.4 1 Dec 2026",
+   "os": "Wolfi",
+   "digest": "sha256:f986be537cd1915982904bb071821cc97b4dedf65e79bfad394c1c2d35dca159"
+  },
+  {
+   "date": "2026-12-12",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Python 3.15.3 | OpenSSL 4.0.4 1 Dec 2026",
+   "os": "Wolfi",
+   "digest": "sha256:31e048dfefad236c903030b3027879d53e8ebd8eea07fd0cf8dd259c680cf8bc"
+  }
+ ],
+ "client-eclipse-temurin-21-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0"
+  }
+ ],
+ "client-eclipse-temurin-21-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0"
+  }
+ ],
+ "client-eclipse-temurin-21-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:c861c938f5ca89b5f2c22ac53d1dc270a1b029bace4fbccb6aa7966d569656d0"
+  }
+ ],
+ "client-eclipse-temurin-21-jre-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70"
+  }
+ ],
+ "client-eclipse-temurin-21-jre-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70"
+  }
+ ],
+ "client-eclipse-temurin-21-jre-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70"
+  }
+ ],
+ "client-eclipse-temurin-25-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:eb239215d8ac266fa3bee3a79b24274dcfb53ce7e762d24d2147685435b1aaec"
+  }
+ ],
+ "client-eclipse-temurin-25-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:eb239215d8ac266fa3bee3a79b24274dcfb53ce7e762d24d2147685435b1aaec"
+  }
+ ],
+ "client-eclipse-temurin-25-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:eb239215d8ac266fa3bee3a79b24274dcfb53ce7e762d24d2147685435b1aaec"
+  }
+ ],
+ "client-gcr-io-distroless-java21-debian12-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Java 21.0.10+7-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:f34fd3e4e2d7a246d764d0614f5e6ffb3a735930723fac4cfc25a72798950262"
+  }
+ ],
+ "client-gcr-io-distroless-java21-debian12-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.10+7-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:f34fd3e4e2d7a246d764d0614f5e6ffb3a735930723fac4cfc25a72798950262"
+  }
+ ],
+ "client-gcr-io-distroless-java21-debian12-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.10+7-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:f34fd3e4e2d7a246d764d0614f5e6ffb3a735930723fac4cfc25a72798950262"
+  }
+ ],
+ "client-gcr-io-distroless-java21-debian13-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:e5ddc8b22604bf842e43e0e3cc6694da4c3440714749121f024e2ee1d1808539"
+  }
+ ],
+ "client-gcr-io-distroless-java21-debian13-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:e5ddc8b22604bf842e43e0e3cc6694da4c3440714749121f024e2ee1d1808539"
+  }
+ ],
+ "client-gcr-io-distroless-java21-debian13-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 21.0.13.1+2-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:e5ddc8b22604bf842e43e0e3cc6694da4c3440714749121f024e2ee1d1808539"
+  }
+ ],
+ "client-gcr-io-distroless-java25-debian13-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:2b69a4e2c905ec18cdf267f4b3821ac9feaf737dae588a190f918079b380e434"
+  }
+ ],
+ "client-gcr-io-distroless-java25-debian13-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:2b69a4e2c905ec18cdf267f4b3821ac9feaf737dae588a190f918079b380e434"
+  }
+ ],
+ "client-gcr-io-distroless-java25-debian13-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Java 25.0.5.1+2-LTS | Eclipse Adoptium",
+   "os": "Distroless",
+   "digest": "sha256:2b69a4e2c905ec18cdf267f4b3821ac9feaf737dae588a190f918079b380e434"
+  }
+ ],
+ "client-node-22-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:452a97b71465cc1dfb61eddf8e5f3b6f156bab7de21f37d25d8a61eaccc24844"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31"
+  }
+ ],
+ "client-node-22-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:452a97b71465cc1dfb61eddf8e5f3b6f156bab7de21f37d25d8a61eaccc24844"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31"
+  }
+ ],
+ "client-node-22-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:452a97b71465cc1dfb61eddf8e5f3b6f156bab7de21f37d25d8a61eaccc24844"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:a9d1a8d55c021ed343f07bf360b214da01a663c00e1ea1ab925e64b296611a31"
+  }
+ ],
+ "client-node-22-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498"
+  }
+ ],
+ "client-node-22-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498"
+  }
+ ],
+ "client-node-22-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v22.23.5 | OpenSSL 3.5.9",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:4e5e4d771c83a7427bf92fa7706b43a3bb0e0374ff2583319a4af2e46e05e694"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v22.24.0 | OpenSSL 3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:2dcba0c1231f6aeb65339ab6c76a46f4c1e5f697de5a48243abdcbf50edbc498"
+  }
+ ],
+ "client-node-24-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:9a870218441ce75f25e49dff2ab2a8eefd47004b77da810b4b51986adf4cffcc"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624"
+  }
+ ],
+ "client-node-24-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:9a870218441ce75f25e49dff2ab2a8eefd47004b77da810b4b51986adf4cffcc"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624"
+  }
+ ],
+ "client-node-24-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:9a870218441ce75f25e49dff2ab2a8eefd47004b77da810b4b51986adf4cffcc"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:2eff7bfe375e165896a9398f15ec98647a1882909c9fb31fca16dd3e1dfe3624"
+  }
+ ],
+ "client-node-24-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4"
+  }
+ ],
+ "client-node-24-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4"
+  }
+ ],
+ "client-node-24-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:0b019592717d952c939500c73f855a8441f7b6d0b9ad4b4cdcaf086c7de477c4"
+  }
+ ],
+ "client-node-lts-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v26.14.0 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v26.15.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818"
+  }
+ ],
+ "client-node-lts-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v26.14.0 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v26.15.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818"
+  }
+ ],
+ "client-node-lts-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v26.14.0 | OpenSSL 3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v26.15.0 | OpenSSL 3.5.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818"
+  }
+ ],
+ "client-gcr-io-distroless-nodejs22-debian12-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v22.22.0 | OpenSSL 3.5.4",
+   "os": "Distroless",
+   "digest": "sha256:8a3e96fe3345b5d83ecec2066e7c498139a02a6d1214e4f6c39f9ce359f3f5bc"
+  }
+ ],
+ "client-gcr-io-distroless-nodejs22-debian12-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v22.22.0 | OpenSSL 3.5.4",
+   "os": "Distroless",
+   "digest": "sha256:8a3e96fe3345b5d83ecec2066e7c498139a02a6d1214e4f6c39f9ce359f3f5bc"
+  }
+ ],
+ "client-gcr-io-distroless-nodejs22-debian12-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v22.22.0 | OpenSSL 3.5.4",
+   "os": "Distroless",
+   "digest": "sha256:8a3e96fe3345b5d83ecec2066e7c498139a02a6d1214e4f6c39f9ce359f3f5bc"
+  }
+ ],
+ "client-gcr-io-distroless-nodejs24-debian13-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Distroless",
+   "digest": "sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Distroless",
+   "digest": "sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55"
+  }
+ ],
+ "client-gcr-io-distroless-nodejs24-debian13-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Distroless",
+   "digest": "sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Distroless",
+   "digest": "sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55"
+  }
+ ],
+ "client-gcr-io-distroless-nodejs24-debian13-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.23.0 | OpenSSL 3.5.9",
+   "os": "Distroless",
+   "digest": "sha256:302890bc76ea169db085dfc12110a0a054492d74a8bdf27a62519fbaa1274413"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v24.24.0 | OpenSSL 3.5.10",
+   "os": "Distroless",
+   "digest": "sha256:51e7a46572a894c9c7be64145d557fc3f9ae167d52b86aa9dcf8daea99d06e55"
+  }
+ ],
+ "client-cgr-dev-chainguard-node-latest-dev-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Node v26.14.0 | OpenSSL 4.0.4",
+   "os": "Wolfi",
+   "digest": "sha256:7e35db86e6751b946c7a158d33a2e575cbdda9b7248d3579a30a5198684e2be9"
+  },
+  {
+   "date": "2026-12-07",
+   "status": "pq_hrr",
+   "group": "X25519MLKEM768",
+   "version": "Node v26.14.0 | OpenSSL 4.0.4",
+   "os": "Wolfi",
+   "digest": "sha256:7e35db86e6751b946c7a158d33a2e575cbdda9b7248d3579a30a5198684e2be9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq_hrr",
+   "group": "X25519MLKEM768",
+   "version": "Node v26.15.0 | OpenSSL 4.0.4",
+   "os": "Wolfi",
+   "digest": "sha256:65428e284b17f48a339a47c966284b8be0cb905bda9e4fd10e39df62047510e9"
+  }
+ ],
+ "client-cgr-dev-chainguard-node-latest-dev-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v26.14.0 | OpenSSL 4.0.4",
+   "os": "Wolfi",
+   "digest": "sha256:7e35db86e6751b946c7a158d33a2e575cbdda9b7248d3579a30a5198684e2be9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Node v26.15.0 | OpenSSL 4.0.4",
+   "os": "Wolfi",
+   "digest": "sha256:65428e284b17f48a339a47c966284b8be0cb905bda9e4fd10e39df62047510e9"
+  }
+ ],
+ "client-cgr-dev-chainguard-node-latest-dev-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v26.14.0 | OpenSSL 4.0.4",
+   "os": "Wolfi",
+   "digest": "sha256:7e35db86e6751b946c7a158d33a2e575cbdda9b7248d3579a30a5198684e2be9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Node v26.15.0 | OpenSSL 4.0.4",
+   "os": "Wolfi",
+   "digest": "sha256:65428e284b17f48a339a47c966284b8be0cb905bda9e4fd10e39df62047510e9"
+  }
+ ],
+ "client-golang-1-26-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.26.11 | go.mod go 1.26.11",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.26.12 | go.mod go 1.26.12",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:7092ef53ed1c692a612acc4547cd4f7779deff8936f5e12bd0da12e61fc06b95"
+  }
+ ],
+ "client-golang-1-26-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.26.11 | go.mod go 1.26.11",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.26.12 | go.mod go 1.26.12",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:7092ef53ed1c692a612acc4547cd4f7779deff8936f5e12bd0da12e61fc06b95"
+  }
+ ],
+ "client-golang-1-26-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "go1.26.11 | go.mod go 1.26.11",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:ecb67f987aa1a57794c91d19ade7ae0209f2f0f5496aaef9e6ae85ddf92d02ab"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "no",
+   "group": null,
+   "version": "go1.26.12 | go.mod go 1.26.12",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:7092ef53ed1c692a612acc4547cd4f7779deff8936f5e12bd0da12e61fc06b95"
+  }
+ ],
+ "client-golang-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d"
+  }
+ ],
+ "client-golang-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d"
+  }
+ ],
+ "client-golang-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:cf2fc05a29c7c40e7e14c6528ed5ca016d2b82daa1104c8004d9679589c7ed4d"
+  }
+ ],
+ "client-golang-latest-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc"
+  }
+ ],
+ "client-golang-latest-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc"
+  }
+ ],
+ "client-golang-latest-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "go1.27.4 | go.mod go 1.27.4",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "go1.27.5 | go.mod go 1.27.5",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a9a48511c94092783cd3f8021dc1588e1a8c38c7a1a1365dc14014785c9da7bc"
+  }
+ ],
+ "client-ruby-3-3-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Ruby 3.3.14 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:cda9dadf8f3f78c2e0021dc2932170ddf461ff1269ab96e0f931320a315c7b7c"
+  }
+ ],
+ "client-ruby-3-3-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Ruby 3.3.14 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:cda9dadf8f3f78c2e0021dc2932170ddf461ff1269ab96e0f931320a315c7b7c"
+  }
+ ],
+ "client-ruby-3-3-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Ruby 3.3.14 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:cda9dadf8f3f78c2e0021dc2932170ddf461ff1269ab96e0f931320a315c7b7c"
+  }
+ ],
+ "client-ruby-3-4-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1495ff8630c2f86d61f9bda1b8951851f90274aa840c7e62e97876f7c4b3130"
+  }
+ ],
+ "client-ruby-3-4-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1495ff8630c2f86d61f9bda1b8951851f90274aa840c7e62e97876f7c4b3130"
+  }
+ ],
+ "client-ruby-3-4-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:d1495ff8630c2f86d61f9bda1b8951851f90274aa840c7e62e97876f7c4b3130"
+  }
+ ],
+ "client-ruby-3-4-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:c06fcd0ae2ea3125d5dd9f4456f6d09afecaa44fccef3c57ee1ac6912165232e"
+  }
+ ],
+ "client-ruby-3-4-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:c06fcd0ae2ea3125d5dd9f4456f6d09afecaa44fccef3c57ee1ac6912165232e"
+  }
+ ],
+ "client-ruby-3-4-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:c06fcd0ae2ea3125d5dd9f4456f6d09afecaa44fccef3c57ee1ac6912165232e"
+  }
+ ],
+ "client-ruby-3-4-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:6da3ea1a535eac195b4c4c34007936dda0a3c97468199c28c599e265baa195e7"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:1049d7415354901bf48e3cf6b3e0d7711d05d351ce82f73ca6cbacbe90f38a79"
+  }
+ ],
+ "client-ruby-3-4-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:6da3ea1a535eac195b4c4c34007936dda0a3c97468199c28c599e265baa195e7"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:1049d7415354901bf48e3cf6b3e0d7711d05d351ce82f73ca6cbacbe90f38a79"
+  }
+ ],
+ "client-ruby-3-4-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.9 29 Sep 2026",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:6da3ea1a535eac195b4c4c34007936dda0a3c97468199c28c599e265baa195e7"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Ruby 3.4.13 | OpenSSL 3.5.10 1 Dec 2026",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:1049d7415354901bf48e3cf6b3e0d7711d05d351ce82f73ca6cbacbe90f38a79"
+  }
+ ],
+ "client-php-8-2-cli-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "PHP 8.2.36 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:82eed64c00d19d2903de7f2ee86d37a9e960d4870947dc16c2f555594f472cbd"
+  }
+ ],
+ "client-php-8-2-cli-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "PHP 8.2.36 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:82eed64c00d19d2903de7f2ee86d37a9e960d4870947dc16c2f555594f472cbd"
+  }
+ ],
+ "client-php-8-2-cli-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "PHP 8.2.36 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:82eed64c00d19d2903de7f2ee86d37a9e960d4870947dc16c2f555594f472cbd"
+  }
+ ],
+ "client-php-8-3-cli-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "PHP 8.3.37 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a59cecda6bd7ba9b117d3f1047963fdd6e04f8a87012401831ef3caf44324f9a"
+  }
+ ],
+ "client-php-8-3-cli-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "PHP 8.3.37 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a59cecda6bd7ba9b117d3f1047963fdd6e04f8a87012401831ef3caf44324f9a"
+  }
+ ],
+ "client-php-8-3-cli-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "PHP 8.3.37 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a59cecda6bd7ba9b117d3f1047963fdd6e04f8a87012401831ef3caf44324f9a"
+  }
+ ],
+ "client-php-8-4-cli-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "PHP 8.4.28 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01"
+  }
+ ],
+ "client-php-8-4-cli-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "PHP 8.4.28 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01"
+  }
+ ],
+ "client-php-8-4-cli-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "PHP 8.4.28 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:150f2510d8d74a01a9dffa2fcaf1ec59050b9b8d6cf5c29ffa32b668f4fa0f01"
+  }
+ ],
+ "client-php-8-5-cli-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "PHP 8.5.13 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618"
+  }
+ ],
+ "client-php-8-5-cli-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "PHP 8.5.13 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618"
+  }
+ ],
+ "client-php-8-5-cli-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "PHP 8.5.13 | curl 8.14.1 OpenSSL/3.5.9",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618"
+  }
+ ],
+ "client-php-8-4-cli-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "PHP 8.4.28 | curl 8.23.0 OpenSSL/3.5.9",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:d64c04fbee7a93c48226fe40380b5e121856d90739dadb7c74574f9995338700"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "PHP 8.4.28 | curl 8.23.0 OpenSSL/3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:708cb240701dc45fe9bd12b530ad612b924c6d75ab6961194243b116c9344e40"
+  }
+ ],
+ "client-php-8-4-cli-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "PHP 8.4.28 | curl 8.23.0 OpenSSL/3.5.9",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:d64c04fbee7a93c48226fe40380b5e121856d90739dadb7c74574f9995338700"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "PHP 8.4.28 | curl 8.23.0 OpenSSL/3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:708cb240701dc45fe9bd12b530ad612b924c6d75ab6961194243b116c9344e40"
+  }
+ ],
+ "client-php-8-4-cli-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "PHP 8.4.28 | curl 8.23.0 OpenSSL/3.5.9",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:d64c04fbee7a93c48226fe40380b5e121856d90739dadb7c74574f9995338700"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "PHP 8.4.28 | curl 8.23.0 OpenSSL/3.5.10",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:708cb240701dc45fe9bd12b530ad612b924c6d75ab6961194243b116c9344e40"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-8-0-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": ".NET 8.0.34",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-8-0-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 8.0.34",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-8-0-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 8.0.34",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:21b0f8ba67bef2f121781d17a8e21956aeaa2d8da8e4b5db0da1ea8f91e2b6a1"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-9-0-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": ".NET 9.0.23",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:aa21f09894760dc31b207e29256fcf9a74fb14da4384b81ba49b1f038604087f"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-9-0-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 9.0.23",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:aa21f09894760dc31b207e29256fcf9a74fb14da4384b81ba49b1f038604087f"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-9-0-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 9.0.23",
+   "os": "Debian GNU/Linux 12 (bookworm)",
+   "digest": "sha256:aa21f09894760dc31b207e29256fcf9a74fb14da4384b81ba49b1f038604087f"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": ".NET 10.0.15",
+   "os": "Ubuntu 24.04.5 LTS",
+   "digest": "sha256:116e9caba2b281671b9157a5ca8d1171ec0868b5cd00272500ab13a6dc384a48"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "classical",
+   "group": "X25519",
+   "version": ".NET 10.0.16",
+   "os": "Ubuntu 24.04.5 LTS",
+   "digest": "sha256:521b9fe16b7ddb58d74c6b8c2a9a5cce1c1b75cfa9a76a51086a88362a10f4d8"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 10.0.15",
+   "os": "Ubuntu 24.04.5 LTS",
+   "digest": "sha256:116e9caba2b281671b9157a5ca8d1171ec0868b5cd00272500ab13a6dc384a48"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 10.0.16",
+   "os": "Ubuntu 24.04.5 LTS",
+   "digest": "sha256:521b9fe16b7ddb58d74c6b8c2a9a5cce1c1b75cfa9a76a51086a88362a10f4d8"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 10.0.15",
+   "os": "Ubuntu 24.04.5 LTS",
+   "digest": "sha256:116e9caba2b281671b9157a5ca8d1171ec0868b5cd00272500ab13a6dc384a48"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "fallback",
+   "group": "X25519",
+   "version": ".NET 10.0.16",
+   "os": "Ubuntu 24.04.5 LTS",
+   "digest": "sha256:521b9fe16b7ddb58d74c6b8c2a9a5cce1c1b75cfa9a76a51086a88362a10f4d8"
+  }
+ ],
+ "client-debian-stable-slim-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab"
+  }
+ ],
+ "client-debian-stable-slim-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab"
+  }
+ ],
+ "client-debian-stable-slim-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.14.1 (x86_64-pc-linux-gnu) libcurl/8.14.1 OpenSSL/3.5.10 zlib/1.3.1 brotli/1.1.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.64.0 nghttp3/1.8.0 librtmp/2.3 OpenLDAP/2.6.10",
+   "os": "Debian GNU/Linux 13 (trixie)",
+   "digest": "sha256:a64d9dbf633e2a2503afac76be521dc25d9b5765150b30d31a3914d4ae969cab"
+  }
+ ],
+ "client-ubuntu-latest-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  }
+ ],
+ "client-ubuntu-latest-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  }
+ ],
+ "client-ubuntu-latest-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.10",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.18.0 (x86_64-pc-linux-gnu) libcurl/8.18.0 OpenSSL/3.5.5 zlib/1.3.1 brotli/1.2.0 zstd/1.5.7 libidn2/2.3.8 libpsl/0.21.2 libssh2/1.11.1 nghttp2/1.68.0 librtmp/2.3 mit-krb5/1.22.1 OpenLDAP/2.6.13",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd"
+  }
+ ],
+ "client-alpine-latest-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.23.0 (x86_64-alpine-linux-musl) libcurl/8.23.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.71.0",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
+ ],
+ "client-alpine-latest-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.23.0 (x86_64-alpine-linux-musl) libcurl/8.23.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.71.0",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
+ ],
+ "client-alpine-latest-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.23.0 (x86_64-alpine-linux-musl) libcurl/8.23.0 OpenSSL/3.5.10 zlib/1.4 brotli/1.2.1 zstd/1.6.0 c-ares/1.34.9 libidn2/2.3.8 libpsl/0.21.5 nghttp2/1.71.0",
+   "os": "Alpine Linux v3.25",
+   "digest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+  }
+ ],
+ "client-rockylinux-rockylinux-9-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 7.76.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "Rocky Linux 9.9 (Blue Onyx)",
+   "digest": "sha256:bb5755f96bec05ff26165e779ec843d7167544be9e50770508f307019a6d05c4"
+  }
+ ],
+ "client-rockylinux-rockylinux-9-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "Rocky Linux 9.9 (Blue Onyx)",
+   "digest": "sha256:bb5755f96bec05ff26165e779ec843d7167544be9e50770508f307019a6d05c4"
+  }
+ ],
+ "client-rockylinux-rockylinux-9-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "Rocky Linux 9.9 (Blue Onyx)",
+   "digest": "sha256:bb5755f96bec05ff26165e779ec843d7167544be9e50770508f307019a6d05c4"
+  }
+ ],
+ "client-rockylinux-rockylinux-10-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.12.1 (x86_64-redhat-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "os": "Rocky Linux 10.3 (Red Quartz)",
+   "digest": "sha256:d24beedc58f79b9e0e9289fedaa4fcbcbe692b1438883a86f177fd7c51053ca8"
+  }
+ ],
+ "client-rockylinux-rockylinux-10-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.12.1 (x86_64-redhat-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "os": "Rocky Linux 10.3 (Red Quartz)",
+   "digest": "sha256:d24beedc58f79b9e0e9289fedaa4fcbcbe692b1438883a86f177fd7c51053ca8"
+  }
+ ],
+ "client-rockylinux-rockylinux-10-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.12.1 (x86_64-redhat-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "os": "Rocky Linux 10.3 (Red Quartz)",
+   "digest": "sha256:d24beedc58f79b9e0e9289fedaa4fcbcbe692b1438883a86f177fd7c51053ca8"
+  }
+ ],
+ "client-almalinux-9-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 7.76.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "AlmaLinux 9.9 (Chartreuse Bobcat)",
+   "digest": "sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047"
+  }
+ ],
+ "client-almalinux-9-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "AlmaLinux 9.9 (Chartreuse Bobcat)",
+   "digest": "sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047"
+  }
+ ],
+ "client-almalinux-9-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 7.76.1 (x86_64-redhat-linux-gnu) libcurl/7.76.1 OpenSSL/3.5.9 zlib/1.2.11 nghttp2/1.43.0",
+   "os": "AlmaLinux 9.9 (Chartreuse Bobcat)",
+   "digest": "sha256:02df05719ef287ebd0df0a1eedb9172a00bd70703aed7b25660e426b8e0d6047"
+  }
+ ],
+ "client-almalinux-10-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.12.1 (x86_64-redhat-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "os": "AlmaLinux 10.3 (Mauve Lion)",
+   "digest": "sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375"
+  }
+ ],
+ "client-almalinux-10-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.12.1 (x86_64-redhat-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "os": "AlmaLinux 10.3 (Mauve Lion)",
+   "digest": "sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375"
+  }
+ ],
+ "client-almalinux-10-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.12.1 (x86_64-redhat-linux-gnu) libcurl/8.12.1 OpenSSL/3.5.9 zlib/1.3.1.zlib-ng libidn2/2.3.7 nghttp2/1.68.0",
+   "os": "AlmaLinux 10.3 (Mauve Lion)",
+   "digest": "sha256:ccf217024b3d5e268cc208d1edb384a1edee6359370cf6ea1ecbc42254e57375"
+  }
+ ],
+ "client-amazonlinux-2023-default": [
+  {
+   "date": "2026-12-07",
+   "status": "classical",
+   "group": "X25519",
+   "version": "curl 8.21.0 (x86_64-amazon-linux-gnu) libcurl/8.21.0 OpenSSL/3.5.8 zlib/1.2.11 libidn2/2.3.2 libpsl/0.21.5 nghttp2/1.59.0 mit-krb5/1.21.3",
+   "os": "Amazon Linux 2023.12.20261127",
+   "digest": "sha256:3d8551cc614021b91b8079a8924cc32b8e95c556da686740db2ac38dec438987"
+  }
+ ],
+ "client-amazonlinux-2023-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.21.0 (x86_64-amazon-linux-gnu) libcurl/8.21.0 OpenSSL/3.5.8 zlib/1.2.11 libidn2/2.3.2 libpsl/0.21.5 nghttp2/1.59.0 mit-krb5/1.21.3",
+   "os": "Amazon Linux 2023.12.20261127",
+   "digest": "sha256:3d8551cc614021b91b8079a8924cc32b8e95c556da686740db2ac38dec438987"
+  }
+ ],
+ "client-amazonlinux-2023-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.21.0 (x86_64-amazon-linux-gnu) libcurl/8.21.0 OpenSSL/3.5.8 zlib/1.2.11 libidn2/2.3.2 libpsl/0.21.5 nghttp2/1.59.0 mit-krb5/1.21.3",
+   "os": "Amazon Linux 2023.12.20261127",
+   "digest": "sha256:3d8551cc614021b91b8079a8924cc32b8e95c556da686740db2ac38dec438987"
+  }
+ ],
+ "client-fedora-latest-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.21.0 (x86_64-redhat-linux-gnu) libcurl/8.21.0 OpenSSL/4.0.3 zlib/1.3.1.zlib-ng brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.23.1 libssh/0.12.2/openssl/zlib nghttp2/1.69.0 ngtcp2/1.22.1 nghttp3/1.18.0 mit-krb5/1.22.2 OpenLDAP/2.6.15",
+   "os": "Fedora Linux 45 (Container Image)",
+   "digest": "sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c"
+  }
+ ],
+ "client-fedora-latest-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.21.0 (x86_64-redhat-linux-gnu) libcurl/8.21.0 OpenSSL/4.0.3 zlib/1.3.1.zlib-ng brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.23.1 libssh/0.12.2/openssl/zlib nghttp2/1.69.0 ngtcp2/1.22.1 nghttp3/1.18.0 mit-krb5/1.22.2 OpenLDAP/2.6.15",
+   "os": "Fedora Linux 45 (Container Image)",
+   "digest": "sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c"
+  }
+ ],
+ "client-fedora-latest-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.21.0 (x86_64-redhat-linux-gnu) libcurl/8.21.0 OpenSSL/4.0.3 zlib/1.3.1.zlib-ng brotli/1.2.1 zstd/1.5.7 libidn2/2.3.8 libpsl/0.23.1 libssh/0.12.2/openssl/zlib nghttp2/1.69.0 ngtcp2/1.22.1 nghttp3/1.18.0 mit-krb5/1.22.2 OpenLDAP/2.6.15",
+   "os": "Fedora Linux 45 (Container Image)",
+   "digest": "sha256:a7d72ba2745b100a3351087472e5ee7b2450af7cf331e7673007e3817612839c"
+  }
+ ],
+ "client-cgr-dev-chainguard-wolfi-base-latest-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.23.0-DEV (x86_64-pc-linux-gnu) libcurl/8.23.0-DEV OpenSSL/4.0.4 zlib/1.4 brotli/1.2.1 libidn2/2.3.8 libpsl/0.23.3 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.3 OpenLDAP/2.6.14",
+   "os": "Wolfi",
+   "digest": "sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd"
+  },
+  {
+   "date": "2026-12-07",
+   "status": "pq_hrr",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.23.0-DEV (x86_64-pc-linux-gnu) libcurl/8.23.0-DEV OpenSSL/4.0.4 zlib/1.4 brotli/1.2.1 libidn2/2.3.8 libpsl/0.23.3 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.3 OpenLDAP/2.6.14",
+   "os": "Wolfi",
+   "digest": "sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq_hrr",
+   "group": "X25519MLKEM768",
+   "version": "curl 8.24.0-DEV (x86_64-pc-linux-gnu) libcurl/8.24.0-DEV OpenSSL/4.0.4 zlib/1.4 brotli/1.2.1 libidn2/2.3.8 libpsl/0.23.3 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.3 OpenLDAP/2.7.2",
+   "os": "Wolfi",
+   "digest": "sha256:1fd3cdb8fe2043bea347fdd4be67e8191a5c4004a1325266c61ecf1ca2dc91fa"
+  }
+ ],
+ "client-cgr-dev-chainguard-wolfi-base-latest-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.23.0-DEV (x86_64-pc-linux-gnu) libcurl/8.23.0-DEV OpenSSL/4.0.4 zlib/1.4 brotli/1.2.1 libidn2/2.3.8 libpsl/0.23.3 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.3 OpenLDAP/2.6.14",
+   "os": "Wolfi",
+   "digest": "sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "curl 8.24.0-DEV (x86_64-pc-linux-gnu) libcurl/8.24.0-DEV OpenSSL/4.0.4 zlib/1.4 brotli/1.2.1 libidn2/2.3.8 libpsl/0.23.3 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.3 OpenLDAP/2.7.2",
+   "os": "Wolfi",
+   "digest": "sha256:1fd3cdb8fe2043bea347fdd4be67e8191a5c4004a1325266c61ecf1ca2dc91fa"
+  }
+ ],
+ "client-cgr-dev-chainguard-wolfi-base-latest-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.23.0-DEV (x86_64-pc-linux-gnu) libcurl/8.23.0-DEV OpenSSL/4.0.4 zlib/1.4 brotli/1.2.1 libidn2/2.3.8 libpsl/0.23.3 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.3 OpenLDAP/2.6.14",
+   "os": "Wolfi",
+   "digest": "sha256:cc7d4006ee760d035bbfb8475cabbed324d2ee400bfce8972742a318608d31fd"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "curl 8.24.0-DEV (x86_64-pc-linux-gnu) libcurl/8.24.0-DEV OpenSSL/4.0.4 zlib/1.4 brotli/1.2.1 libidn2/2.3.8 libpsl/0.23.3 nghttp2/1.71.0 ngtcp2/1.26.0 nghttp3/1.19.0 mit-krb5/1.22.3 OpenLDAP/2.7.2",
+   "os": "Wolfi",
+   "digest": "sha256:1fd3cdb8fe2043bea347fdd4be67e8191a5c4004a1325266c61ecf1ca2dc91fa"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-resolute-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": ".NET 10.0.15",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:53a2a8628e0df6a088379adf73a9ca277182eb8e26b6231a81e0d2e6fbbfbe8f"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": ".NET 10.0.16",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:5cb1ae52976c7183c454554cb4830ebee47a902659eaf519a20abd4eb5ce9e66"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-resolute-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": ".NET 10.0.15",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:53a2a8628e0df6a088379adf73a9ca277182eb8e26b6231a81e0d2e6fbbfbe8f"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": ".NET 10.0.16",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:5cb1ae52976c7183c454554cb4830ebee47a902659eaf519a20abd4eb5ce9e66"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-resolute-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": ".NET 10.0.15",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:53a2a8628e0df6a088379adf73a9ca277182eb8e26b6231a81e0d2e6fbbfbe8f"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": ".NET 10.0.16",
+   "os": "Ubuntu 26.04.1 LTS",
+   "digest": "sha256:5cb1ae52976c7183c454554cb4830ebee47a902659eaf519a20abd4eb5ce9e66"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-alpine-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": ".NET 10.0.15",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:7518aaad9e4328001518006a7e8b3fcf6ce8f8816355574f7264c1fa0a0ce188"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": ".NET 10.0.16",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:38a23567ebfee147f276c2bca135aaef63899ac076bfd304222803bbcba5f896"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-alpine-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": ".NET 10.0.15",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:7518aaad9e4328001518006a7e8b3fcf6ce8f8816355574f7264c1fa0a0ce188"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": ".NET 10.0.16",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:38a23567ebfee147f276c2bca135aaef63899ac076bfd304222803bbcba5f896"
+  }
+ ],
+ "client-mcr-microsoft-com-dotnet-runtime-10-0-alpine-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": ".NET 10.0.15",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:7518aaad9e4328001518006a7e8b3fcf6ce8f8816355574f7264c1fa0a0ce188"
+  },
+  {
+   "date": "2026-12-09",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": ".NET 10.0.16",
+   "os": "Alpine Linux v3.24",
+   "digest": "sha256:38a23567ebfee147f276c2bca135aaef63899ac076bfd304222803bbcba5f896"
+  }
+ ],
+ "server-nginx-stable-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "os": null,
+   "digest": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03"
+  }
+ ],
+ "server-nginx-stable-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "os": null,
+   "digest": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03"
+  }
+ ],
+ "server-nginx-stable-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "os": null,
+   "digest": "sha256:755983e0e0e568e4c86297cc91485d7a6f9fb73e42d8a19cdba3eac9e8b8cfc9"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:088bc2f2861b61e57216d337d36b6efc308f17946fb3fcbe547e0e809e562e03"
+  }
+ ],
+ "server-nginx-mainline-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "os": null,
+   "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d"
+  }
+ ],
+ "server-nginx-mainline-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "os": null,
+   "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d"
+  }
+ ],
+ "server-nginx-mainline-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.9 29 Sep 2026)",
+   "os": null,
+   "digest": "sha256:6a3df739b6312289e87d70947d900669c1b3087474ece5814b9c01bbf2e6dde3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "built with OpenSSL 3.5.7 9 Jun 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:de707b1306d43065f013aa76e07e2730dc380dd813e45cfd4d36a3cd54fc195d"
+  }
+ ],
+ "server-nginx-stable-alpine-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026",
+   "os": null,
+   "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849"
+  }
+ ],
+ "server-nginx-stable-alpine-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026",
+   "os": null,
+   "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849"
+  }
+ ],
+ "server-nginx-stable-alpine-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026",
+   "os": null,
+   "digest": "sha256:8eb04fe3b385090e9aa02961f77398ad09b6bf33ab07f6669a5bb7acce22c0d3"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "built with OpenSSL 3.5.9 29 Sep 2026 (running with OpenSSL 3.5.10 1 Dec 2026)",
+   "os": null,
+   "digest": "sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849"
+  }
+ ],
+ "server-httpd-2-4-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Server version: Apache/2.4.71 (Unix) Server built:   Nov 24 2026 04:15:33",
+   "os": null,
+   "digest": "sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Server version: Apache/2.4.72 (Unix) Server built:   Dec  9 2026 21:35:12",
+   "os": null,
+   "digest": "sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5"
+  }
+ ],
+ "server-httpd-2-4-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Server version: Apache/2.4.71 (Unix) Server built:   Nov 24 2026 04:15:33",
+   "os": null,
+   "digest": "sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "Server version: Apache/2.4.72 (Unix) Server built:   Dec  9 2026 21:35:12",
+   "os": null,
+   "digest": "sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5"
+  }
+ ],
+ "server-httpd-2-4-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Server version: Apache/2.4.71 (Unix) Server built:   Nov 24 2026 04:15:33",
+   "os": null,
+   "digest": "sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "no",
+   "group": null,
+   "version": "Server version: Apache/2.4.72 (Unix) Server built:   Dec  9 2026 21:35:12",
+   "os": null,
+   "digest": "sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5"
+  }
+ ],
+ "server-httpd-2-4-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "Server version: Apache/2.4.71 (Unix) Server built:   Nov 24 2026 04:15:33",
+   "os": null,
+   "digest": "sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "Server version: Apache/2.4.72 (Unix) Server built:   Dec  9 2026 21:35:12",
+   "os": null,
+   "digest": "sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5"
+  }
+ ],
+ "server-httpd-2-4-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Server version: Apache/2.4.71 (Unix) Server built:   Nov 24 2026 04:15:33",
+   "os": null,
+   "digest": "sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Server version: Apache/2.4.72 (Unix) Server built:   Dec  9 2026 21:35:12",
+   "os": null,
+   "digest": "sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5"
+  }
+ ],
+ "server-httpd-2-4-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Server version: Apache/2.4.71 (Unix) Server built:   Nov 24 2026 04:15:33",
+   "os": null,
+   "digest": "sha256:eef26a140e2817b6d9fa9b9eba883eb79b5a40032ca988503c8f7e40f90d0959"
+  },
+  {
+   "date": "2026-12-10",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Server version: Apache/2.4.72 (Unix) Server built:   Dec  9 2026 21:35:12",
+   "os": null,
+   "digest": "sha256:4824ff345b79cc64bcbde06c90f01437cd1bf3bb017d50b407080c873a3a95a5"
+  }
+ ],
+ "server-haproxy-lts-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "HAProxy version 3.4.9-ab5581f 2026/11/26 - https://haproxy.org/",
+   "os": null,
+   "digest": "sha256:39bdd1c7c84c0ecdf74a3c72163195d2debbb6aeb0518059cb9bd88763fa38ac"
+  }
+ ],
+ "server-haproxy-lts-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "HAProxy version 3.4.9-ab5581f 2026/11/26 - https://haproxy.org/",
+   "os": null,
+   "digest": "sha256:39bdd1c7c84c0ecdf74a3c72163195d2debbb6aeb0518059cb9bd88763fa38ac"
+  }
+ ],
+ "server-haproxy-lts-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "HAProxy version 3.4.9-ab5581f 2026/11/26 - https://haproxy.org/",
+   "os": null,
+   "digest": "sha256:39bdd1c7c84c0ecdf74a3c72163195d2debbb6aeb0518059cb9bd88763fa38ac"
+  }
+ ],
+ "server-caddy-2-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "v2.11.9 h1:bhZtcRKQOq0fuLvEgCdPYvUxXyGn9kzjG4lh2332DTE=",
+   "os": null,
+   "digest": "sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b"
+  }
+ ],
+ "server-caddy-2-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": null,
+   "os": null,
+   "digest": "sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b"
+  }
+ ],
+ "server-caddy-2-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": null,
+   "os": null,
+   "digest": "sha256:4851e54a46b206517c574821bb5cc67f170d2156041e9fbc4c9193b45e84a75b"
+  }
+ ],
+ "server-traefik-v3-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Version:      3.8.0 Codename:     salers Go version:   go1.27.4 Built:        2026-11-23T14:33:45Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Version:      3.8.1 Codename:     salers Go version:   go1.27.4 Built:        2026-12-07T07:38:26Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "Version:      3.8.2 Codename:     salers Go version:   go1.27.5 Built:        2026-12-10T17:47:21Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba"
+  }
+ ],
+ "server-traefik-v3-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Version:      3.8.0 Codename:     salers Go version:   go1.27.4 Built:        2026-11-23T14:33:45Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Version:      3.8.1 Codename:     salers Go version:   go1.27.4 Built:        2026-12-07T07:38:26Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Version:      3.8.2 Codename:     salers Go version:   go1.27.5 Built:        2026-12-10T17:47:21Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba"
+  }
+ ],
+ "server-traefik-v3-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Version:      3.8.0 Codename:     salers Go version:   go1.27.4 Built:        2026-11-23T14:33:45Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "no",
+   "group": null,
+   "version": "Version:      3.8.1 Codename:     salers Go version:   go1.27.4 Built:        2026-12-07T07:38:26Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "no",
+   "group": null,
+   "version": "Version:      3.8.2 Codename:     salers Go version:   go1.27.5 Built:        2026-12-10T17:47:21Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba"
+  }
+ ],
+ "server-traefik-v3-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "Version:      3.8.0 Codename:     salers Go version:   go1.27.4 Built:        2026-11-23T14:33:45Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "Version:      3.8.1 Codename:     salers Go version:   go1.27.4 Built:        2026-12-07T07:38:26Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "Version:      3.8.2 Codename:     salers Go version:   go1.27.5 Built:        2026-12-10T17:47:21Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba"
+  }
+ ],
+ "server-traefik-v3-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Version:      3.8.0 Codename:     salers Go version:   go1.27.4 Built:        2026-11-23T14:33:45Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Version:      3.8.1 Codename:     salers Go version:   go1.27.4 Built:        2026-12-07T07:38:26Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "SecP384r1MLKEM1024",
+   "version": "Version:      3.8.2 Codename:     salers Go version:   go1.27.5 Built:        2026-12-10T17:47:21Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba"
+  }
+ ],
+ "server-traefik-v3-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "Version:      3.8.0 Codename:     salers Go version:   go1.27.4 Built:        2026-11-23T14:33:45Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:00c9734983e74ae35a1fc18eaee9e9da13f3dde95c4e45b3b8c3b60e0dbd2d17"
+  },
+  {
+   "date": "2026-12-08",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Version:      3.8.1 Codename:     salers Go version:   go1.27.4 Built:        2026-12-07T07:38:26Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:e7db1d52872c35deece0a5094549bd49ff8f63f940b88b92b9fc6a48a80c729a"
+  },
+  {
+   "date": "2026-12-11",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "Version:      3.8.2 Codename:     salers Go version:   go1.27.5 Built:        2026-12-10T17:47:21Z OS/Arch:      linux/amd64",
+   "os": null,
+   "digest": "sha256:dfa0119fead67882b18e8395ddd0087434c2a7a4bd09352c5bc363072d4075ba"
+  }
+ ],
+ "server-envoyproxy-envoy-v1-40-latest-default": [
+  {
+   "date": "2026-12-07",
+   "status": "pq",
+   "group": "X25519MLKEM768",
+   "version": "envoy  version: b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/1.40.2/Clean/RELEASE/BoringSSL",
+   "os": null,
+   "digest": "sha256:8de97e654644827d62afdbf7e1d3dc9fee01a8690d410dd1c63a30dc6b6cecbb"
+  }
+ ],
+ "server-envoyproxy-envoy-v1-40-latest-hybrid1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "envoy  version: b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/1.40.2/Clean/RELEASE/BoringSSL",
+   "os": null,
+   "digest": "sha256:8de97e654644827d62afdbf7e1d3dc9fee01a8690d410dd1c63a30dc6b6cecbb"
+  }
+ ],
+ "server-envoyproxy-envoy-v1-40-latest-mlkem1024": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": "envoy  version: b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/1.40.2/Clean/RELEASE/BoringSSL",
+   "os": null,
+   "digest": "sha256:8de97e654644827d62afdbf7e1d3dc9fee01a8690d410dd1c63a30dc6b6cecbb"
+  }
+ ],
+ "server-envoyproxy-envoy-v1-40-latest-pq_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "X25519MLKEM768",
+   "version": "envoy  version: b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/1.40.2/Clean/RELEASE/BoringSSL",
+   "os": null,
+   "digest": "sha256:8de97e654644827d62afdbf7e1d3dc9fee01a8690d410dd1c63a30dc6b6cecbb"
+  }
+ ],
+ "server-envoyproxy-envoy-v1-40-latest-hybrid1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "no",
+   "group": null,
+   "version": null,
+   "os": null,
+   "digest": "sha256:8de97e654644827d62afdbf7e1d3dc9fee01a8690d410dd1c63a30dc6b6cecbb"
+  }
+ ],
+ "server-envoyproxy-envoy-v1-40-latest-mlkem1024_cfg": [
+  {
+   "date": "2026-12-07",
+   "status": "yes",
+   "group": "MLKEM1024",
+   "version": "envoy  version: b2d89e0ae53916f28770771fbdd49c5c99c5c5a2/1.40.2/Clean/RELEASE/BoringSSL",
+   "os": null,
+   "digest": "sha256:8de97e654644827d62afdbf7e1d3dc9fee01a8690d410dd1c63a30dc6b6cecbb"
+  }
+ ]
+}
